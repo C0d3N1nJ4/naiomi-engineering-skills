@@ -75,4 +75,7 @@
 ## Open Questions
 
 - [Question] — Owner: [Name], due: YYYY-MM-DD
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Specification Guidance](../skills/spec-kit/specification-guidance.md)

@@ -77,4 +77,7 @@ Rollback plan: [Plan]
 ## Decision
 
 [Complete after review: decision, date, approvers, and required follow-ups.]
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Architecture Review Checklist](../checklists/architecture-review-checklist.md)

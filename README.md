@@ -1,108 +1,233 @@
 # naiomi-engineering-skills
 
-`naiomi-engineering-skills` is a reusable engineering knowledge base for AI coding assistants and the humans who guide them.
+`naiomi-engineering-skills` is a reusable engineering knowledge base for software engineers and AI coding assistants.
 
-It is intended to give tools such as GitHub Copilot, Claude, Cursor, Codex, Spec Kit, and MCP clients a shared source of engineering judgment, repository conventions, reusable workflows, review practices, and context templates.
+Rather than relying on generic AI responses, this repository provides curated engineering knowledge, standards, templates, checklists, workflows, and project contexts that help produce consistent, high-quality software across projects.
 
-The repository is not a code library. It is an operating manual for high-quality software work across many projects.
+It is designed to work with tools such as:
 
-## Why This Exists
+* GitHub Copilot
+* Claude Code
+* Claude Desktop
+* Cursor
+* Codex
+* Gemini CLI
+* Spec Kit
+* MCP-compatible assistants
 
-AI coding assistants are most useful when they have durable context:
+The repository is **not** a software library. It is a version-controlled engineering playbook that can be shared across projects and teams.
 
-- how a team reasons about architecture
-- what standards matter during implementation
-- what review checklists should be applied before code is merged
-- what workflows should be followed for common engineering tasks
-- how project-specific context should be provided without burying it in chat history
-- how tool-specific adapters should translate shared guidance into assistant-native formats
+---
 
-This repository exists to make that context explicit, reusable, versioned, and portable.
+## Repository Structure
 
-## How AI Assistants Should Use This Repository
+| Directory     | Purpose                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `skills/`     | Reusable engineering guidance, patterns, and best practices.                                              |
+| `contexts/`   | Project-specific context that tailors guidance for different application types.                           |
+| `templates/`  | Reusable templates for specifications, ADRs, RFCs, implementation plans, and other engineering documents. |
+| `checklists/` | Review, testing, security, production, and release checklists.                                            |
+| `examples/`   | Practical examples showing how the guidance is applied.                                                   |
+| `playbooks/`  | Step-by-step engineering workflows for common tasks.                                                      |
+| `diagrams/`   | Reusable Mermaid diagrams and architecture templates.                                                     |
+| `standards/`  | Engineering standards and repository conventions.                                                         |
+| `workflows/`  | Software delivery and engineering process documentation.                                                  |
+| `adapters/`   | Configuration and instructions for AI coding assistants.                                                  |
+| `mcp/`        | Python FastMCP server exposing this repository through the Model Context Protocol.                        |
+| `scripts/`    | Repository validation and automation utilities.                                                           |
 
-AI assistants should treat this repository as a knowledge base, not as a source of blindly applied rules.
+---
 
-When using this repository, assistants should:
+## Getting Started
 
-1. Identify the task type.
-2. Load the relevant context, standards, playbooks, templates, and checklists.
-3. Prefer repository-specific instructions from the target project when they conflict with generic guidance here.
-4. Use the material here to improve planning, implementation, review, testing, and documentation.
-5. Cite or summarize which guidance was applied when that helps the human reviewer.
+You can begin using this repository immediately—an MCP server is **not required**.
 
-Assistants should not:
+### 1. Clone beside your project
 
-- copy large documents into unrelated repositories without adaptation
-- treat examples as production-ready defaults
-- override explicit user or repository instructions
-- invent missing policy and present it as established guidance
+```text
+Development/
+├── naiomi-engineering-skills/
+└── my-project/
+```
 
-## How Humans Should Maintain This Repository
+Open both folders in the same VS Code workspace so your AI assistant can reference both repositories.
 
-Humans should maintain this repository as a living engineering system.
+### 2. Choose a project context
 
-Good maintenance means:
+Start with the closest project context under `contexts/`.
 
-- keeping guidance specific enough to be useful and general enough to reuse
-- updating documents when practices change
-- adding examples after real workflows prove valuable
-- retiring stale guidance instead of accumulating contradictory advice
-- reviewing templates and checklists for clarity, accuracy, and tool compatibility
-- separating durable standards from experimental ideas
+Examples include:
 
-Prefer small, well-named documents over large catch-all files. Each document should have a clear owner, audience, and intended use.
+* Spring Boot API
+* Java Library
+* RAG System
+* Android Compose App
+* Enterprise Integration
 
-## Repository Map
+Project contexts provide architecture, technology, testing, and deployment guidance specific to that type of application.
 
-| Path | Purpose |
-| --- | --- |
-| `skills/` | Reusable assistant skills and task-specific instruction packs. |
-| `templates/` | Starter documents, prompts, specs, plans, and issue or PR structures. |
-| `checklists/` | Review, readiness, release, testing, and operational checklists. |
-| `examples/` | Concrete examples showing how guidance is applied. |
-| `playbooks/` | Step-by-step workflows for recurring engineering situations. |
-| `diagrams/` | Architecture, workflow, and system diagrams. |
-| `standards/` | Durable engineering standards and conventions. |
-| `workflows/` | Process definitions for development, review, release, incident response, and maintenance. |
-| `contexts/` | Context packets that assistants can load for projects, domains, roles, or tasks. |
-| `mcp/` | Future Model Context Protocol resources, server notes, schemas, and integration plans. |
-| `adapters/` | Tool-specific translations for Copilot, Claude, Cursor, Codex, Spec Kit, and MCP clients. |
-| `scripts/` | Automation utilities for validation, packaging, conversion, and publishing. |
-| `docs/` | Repository-level documentation and planning. |
+### 3. Load the relevant skills
 
-See [docs/repository-structure.md](docs/repository-structure.md) for detailed folder guidance.
+Select only the engineering guidance needed for your task.
 
-## Future MCP Support
+Examples:
 
-This repository is designed to eventually support MCP-based consumption.
+* Architecture
+* API Design
+* Security
+* Testing
+* Java
+* Spring Boot
+* AI Engineering
 
-The long-term goal is for MCP clients to discover and retrieve relevant engineering guidance as structured resources instead of relying on manual copy and paste. Possible MCP resources include:
+### 4. Use the templates
 
-- skill manifests
-- checklist catalogs
-- reusable context packets
-- standards documents
-- workflow definitions
-- adapter metadata
-- examples indexed by task type
+Generate structured engineering artifacts using the templates provided.
 
-The `mcp/` folder is reserved for this work. It should hold schemas, resource plans, server notes, capability maps, and integration experiments until the MCP interface is stable.
+Examples include:
 
-## Roadmap
+* Feature Specifications
+* Architecture Decision Records
+* RFCs
+* Implementation Plans
+* Technical Designs
+* User Stories
 
-Initial roadmap themes:
+### 5. Validate your work
 
-1. Establish the repository structure and contribution model.
-2. Define core engineering standards and reusable review checklists.
-3. Add assistant-ready context templates.
-4. Create tool adapters for major AI coding assistants.
-5. Build examples that demonstrate high-quality assistant collaboration.
-6. Add validation scripts for document structure and metadata.
-7. Introduce MCP resource definitions and prototype an MCP server.
+Before completing work, apply the relevant checklists for:
 
-See [docs/roadmap.md](docs/roadmap.md) for a fuller roadmap.
+* Code Review
+* Architecture Review
+* Security Review
+* Production Readiness
+* Release Readiness
+
+---
+
+## End-to-End Workflow
+
+A typical workflow looks like this:
+
+```text
+Choose Project Context
+        │
+        ▼
+Load Relevant Skills
+        │
+        ▼
+Generate Specification
+        │
+        ▼
+Create Implementation Plan
+        │
+        ▼
+Implement
+        │
+        ▼
+Validate with Checklists
+        │
+        ▼
+Review and Deliver
+```
+
+---
+
+## Using with AI Assistants
+
+This repository is designed to provide engineering context to AI coding assistants.
+
+When working with an assistant:
+
+1. Select the appropriate project context.
+2. Reference the relevant engineering skills.
+3. Use the provided templates when generating structured documents.
+4. Apply the appropriate checklists before considering work complete.
+
+Example prompt:
+
+> Using the Spring Boot project context, the Hexagonal Architecture skill, and the Testing Strategy skill, generate a feature specification for this requirement.
+
+---
+
+## MCP Server
+
+The repository includes a **read-only FastMCP server** that exposes the engineering knowledge base to compatible AI assistants.
+
+The MCP server provides:
+
+* Engineering skills
+* Templates
+* Checklists
+* Playbooks
+* Project contexts
+* Spec Kit guidance
+
+Current features include:
+
+* Eight MCP tools
+* Markdown-only keyword search
+* Read-only access
+* Path traversal protection
+* Claude Desktop and VS Code configurations
+* Python package with console entry point
+* 13 passing MCP tests
+
+### Running the MCP Server
+
+Create a virtual environment and install the package:
+
+```bash
+python -m venv mcp/.venv
+mcp/.venv/bin/python -m pip install ./mcp
+```
+
+Start the server:
+
+```bash
+NAIOMI_SKILLS_ROOT="$PWD" \
+mcp/.venv/bin/naiomi-engineering-skills-mcp
+```
+
+> **Note**
+>
+> When using the packaged MCP server directly, `NAIOMI_SKILLS_ROOT` must point to the root of this repository so the server can locate the Markdown knowledge base.
+>
+> The supplied assistant adapter configurations already configure this automatically.
+
+See `mcp/README.md` for complete setup instructions.
+
+---
+
+## Validation
+
+Validate the repository using:
+
+```bash
+python scripts/check_required_sections.py
+python scripts/validate_markdown.py
+```
+
+Generate a fresh knowledge index:
+
+```bash
+python scripts/generate_index.py
+```
+
+---
+
+## Contributing
+
+When contributing:
+
+* Keep documents focused and reusable.
+* Follow the Skill Writing Standard.
+* Use the provided templates.
+* Update related links where appropriate.
+* Run the validation scripts before submitting changes.
+
+---
 
 ## License
 
-This repository currently includes a placeholder license. Replace it with the intended open source or internal-use license before public distribution.
+See the [LICENSE](LICENSE) file for licensing information.

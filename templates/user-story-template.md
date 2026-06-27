@@ -54,4 +54,8 @@ As a **[specific user/persona]**, I want **[capability]**, so that **[valuable o
 - [ ] Tests and required reviews pass.
 - [ ] Documentation and telemetry are updated.
 - [ ] Rollout/rollback needs are addressed.
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Requirements Guidance](../skills/spec-kit/requirements-guidance.md)
+- [Acceptance Criteria Guidance](../skills/spec-kit/acceptance-criteria-guidance.md)

@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from naiomi_engineering_skills_mcp.server import (
+    get_checklist,
+    get_skill,
+    get_spec_guidance,
+    list_categories,
+    list_documents,
+    search_skills,
+)
+
+
+class ServerToolTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary_directory.name)
+        for directory in ("skills", "templates", "checklists", "playbooks", "contexts"):
+            (self.root / directory).mkdir()
+        (self.root / "skills" / "spec-kit").mkdir()
+        (self.root / "skills" / "security").mkdir()
+        (self.root / "skills" / "security" / "auth.md").write_text(
+            "# Authentication Skill\n\n## Purpose\n\nAuthenticate callers safely.\n",
+            encoding="utf-8",
+        )
+        (self.root / "skills" / "spec-kit" / "testing.md").write_text(
+            "# Testing Guidance\n\n## Purpose\n\nPlan requirement-based tests.\n",
+            encoding="utf-8",
+        )
+        (self.root / "checklists" / "review.md").write_text(
+            "# Review Checklist\n\n- [ ] Tests pass.\n", encoding="utf-8"
+        )
+        self.environment = patch.dict(
+            os.environ, {"NAIOMI_SKILLS_ROOT": str(self.root)}, clear=False
+        )
+        self.environment.start()
+
+    def tearDown(self) -> None:
+        self.environment.stop()
+        self.temporary_directory.cleanup()
+
+    def test_search_and_get_skill(self) -> None:
+        result = search_skills("authenticate")
+        self.assertTrue(result["ok"])
+        self.assertEqual("skills/security/auth.md", result["results"][0]["path"])
+
+        loaded = get_skill("skills/security/auth.md")
+        self.assertTrue(loaded["ok"])
+        self.assertEqual("Authentication Skill", loaded["document"]["title"])
+
+    def test_lists_categories_and_filtered_documents(self) -> None:
+        categories = list_categories()
+        self.assertEqual({"security": 1, "spec-kit": 1}, categories["skill_categories"])
+
+        documents = list_documents(collection="skills", category="security")
+        self.assertEqual(1, documents["count"])
+        self.assertEqual("skills/security/auth.md", documents["documents"][0]["path"])
+
+    def test_gets_checklist_and_spec_guidance(self) -> None:
+        checklist = get_checklist("review.md")
+        self.assertTrue(checklist["ok"])
+
+        guidance = get_spec_guidance("testing.md")
+        self.assertTrue(guidance["ok"])
+        self.assertEqual("Testing Guidance", guidance["document"]["title"])
+
+    def test_returns_clean_errors(self) -> None:
+        traversal = get_skill("../outside.md")
+        self.assertFalse(traversal["ok"])
+        self.assertNotIn(str(self.root), traversal["error"])
+
+        unknown_collection = list_documents(collection="unknown")
+        self.assertFalse(unknown_collection["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+

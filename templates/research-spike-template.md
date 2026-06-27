@@ -55,4 +55,7 @@
 - [ ] Risks and unanswered questions have owners.
 - [ ] Temporary resources and data are removed.
 - [ ] Production work is separately estimated and reviewed.
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Risk Assessment Guidance](../skills/spec-kit/risk-assessment-guidance.md)

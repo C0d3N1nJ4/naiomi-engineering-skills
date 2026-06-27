@@ -65,4 +65,7 @@
 ## Lessons and Follow-Up
 
 [Broader lessons, similar systems to inspect, documentation/runbook updates, and effectiveness review date.]
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Production Readiness Checklist](../checklists/production-readiness-checklist.md)

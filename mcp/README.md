@@ -1,0 +1,89 @@
+# Naiomi Engineering Skills MCP Server
+
+A read-only Model Context Protocol server that makes this repository's Markdown skills, templates, checklists, playbooks, and Spec Kit guidance available to AI assistants. It uses the official Python MCP SDK and FastMCP.
+
+For the repository-wide usage sequence, see the [end-to-end workflow](../README.md#end-to-end-workflow). Client-ready configurations live in [adapters](../adapters/README.md).
+
+## Tools
+
+- `search_skills` — keyword-search skill documents
+- `get_skill` — retrieve one skill by its repository-relative path
+- `get_template` — retrieve one template
+- `get_checklist` — retrieve one checklist
+- `get_playbook` — retrieve one playbook
+- `list_categories` — list indexed document categories and skill subcategories
+- `list_documents` — list document metadata, optionally filtered by category
+- `get_spec_guidance` — retrieve or search guidance under `skills/spec-kit`
+
+All reads are restricted to configured repository collections. Only `.md` files are indexed, resolved paths must remain inside the requested collection, and errors are returned as safe messages without filesystem internals.
+
+## Install and run
+
+From `mcp/`:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+naiomi-engineering-skills-mcp
+```
+
+The server uses stdio by default. It discovers the repository root from this package. Set `NAIOMI_SKILLS_ROOT` to an alternate checkout root:
+
+```bash
+NAIOMI_SKILLS_ROOT=/path/to/naiomi-engineering-skills \
+  naiomi-engineering-skills-mcp
+```
+
+Example MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "naiomi-engineering-skills": {
+      "command": "/absolute/path/to/mcp/.venv/bin/naiomi-engineering-skills-mcp",
+      "env": {
+        "NAIOMI_SKILLS_ROOT": "/absolute/path/to/naiomi-engineering-skills"
+      }
+    }
+  }
+}
+```
+
+## Development
+
+Run the MCP Inspector after installing the CLI extra:
+
+```bash
+python -m pip install -e ".[cli]"
+mcp dev src/naiomi_engineering_skills_mcp/server.py
+```
+
+The server intentionally starts with deterministic keyword search. Ranking favors title and summary matches, then heading and body matches.
+
+Run the complete test suite from the repository root:
+
+```bash
+python -m unittest discover -s mcp/tests -v
+```
+
+## Retrieval Strategy
+
+Use `search_skills` when the topic is known but the path is not, then call `get_skill` for full content. Use `list_documents` to browse collections and the typed getters for known templates, checklists, playbooks, and Spec Kit guidance.
+
+Keyword search is the stable baseline. A future semantic or hybrid implementation should preserve these tool contracts and:
+
+- retain deterministic keyword fallback
+- evaluate relevance on a versioned query set
+- expose enough score provenance to debug ranking
+- preserve Markdown-only indexing and path boundaries
+- avoid sending private content to an embedding provider without an explicit policy
+
+## Related Documents
+
+- [Skills catalog](../skills/README.md)
+- [Templates catalog](../templates/README.md)
+- [Checklists catalog](../checklists/README.md)
+- [Project contexts](../contexts/README.md)
+- [Assistant adapters](../adapters/README.md)
+- [Root index](../INDEX.md)

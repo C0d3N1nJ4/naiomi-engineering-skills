@@ -73,3 +73,7 @@ Validation: [Evidence]
 | Date | Change | Author | Test evidence |
 | --- | --- | --- | --- |
 | YYYY-MM-DD | [Change] | [Name] | [Link] |
+## Related Guidance
+
+- [Templates catalog](README.md)
+- [Production Readiness Checklist](../checklists/production-readiness-checklist.md)

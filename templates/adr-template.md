@@ -82,4 +82,7 @@ Rollback approach: [Approach]
 ## References
 
 - [Design, issue, benchmark, or relevant standard]
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Architecture skills](../skills/architecture/)

@@ -1,0 +1,50 @@
+name: Test MCP Server
+
+on:
+  pull_request:
+    paths:
+      - "mcp/**"
+      - "skills/**"
+      - "templates/**"
+      - "checklists/**"
+      - "playbooks/**"
+      - "contexts/**"
+      - ".github/workflows/test-mcp.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mcp/**"
+      - "skills/**"
+      - "templates/**"
+      - "checklists/**"
+      - "playbooks/**"
+      - "contexts/**"
+      - ".github/workflows/test-mcp.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-mcp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: mcp/pyproject.toml
+      - name: Install MCP server
+        run: python -m pip install .
+      - name: Run MCP tests
+        run: python -m unittest discover -s tests -v

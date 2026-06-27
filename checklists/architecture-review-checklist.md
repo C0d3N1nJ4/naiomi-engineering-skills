@@ -43,4 +43,7 @@ Record evidence and decisions in the related RFC/ADR. Mark `N/A` with a reason.
 - [ ] Open questions have owners and deadlines.
 - Decision: Approved / Approved with conditions / Rework required
 - Conditions and ADR: [Links]
+## Related Guidance
 
+- [Checklists catalog](README.md)
+- [Architecture skills](../skills/architecture/)

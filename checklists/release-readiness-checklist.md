@@ -42,4 +42,7 @@ Use for the specific release scope; record links rather than duplicating evidenc
 - Decision owner/date: [Name, YYYY-MM-DD]
 - Conditions or blockers: [Links]
 - Post-release review: [Date/link]
+## Related Guidance
 
+- [Checklists catalog](README.md)
+- [Definition of Done](../skills/spec-kit/definition-of-done.md)

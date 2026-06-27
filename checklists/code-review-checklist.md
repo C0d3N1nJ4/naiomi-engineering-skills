@@ -48,4 +48,7 @@ Use this checklist proportionately. Mark non-applicable items as `N/A` with a sh
 - Decision: Approve / Comment / Request changes
 - Blocking findings: [Links]
 - Follow-up work: [Issues]
+## Related Guidance
 
+- [Checklists catalog](README.md)
+- [Definition of Done](../skills/spec-kit/definition-of-done.md)

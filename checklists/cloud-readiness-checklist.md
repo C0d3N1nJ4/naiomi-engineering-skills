@@ -44,4 +44,7 @@ Apply to the target provider and organization platform standards.
 
 - Decision: Ready / Conditional / Not ready
 - Conditions and evidence: [Links]
+## Related Guidance
 
+- [Checklists catalog](README.md)
+- [Kubernetes Microservice Context](../contexts/kubernetes-microservice.md)

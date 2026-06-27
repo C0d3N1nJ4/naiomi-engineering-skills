@@ -81,3 +81,7 @@ flowchart LR
 
 - Risk: [Risk] — Mitigation: [Action], owner: [Name]
 - Question: [Question] — Owner: [Name], due: YYYY-MM-DD
+## Related Guidance
+
+- [Templates catalog](README.md)
+- [Implementation Plan Guidance](../skills/spec-kit/implementation-plan-guidance.md)

@@ -40,3 +40,7 @@ Define measurable targets before optimization and compare against a baseline.
 
 - Decision: Meets targets / Conditional / Does not meet targets
 - Evidence and follow-ups: [Links]
+## Related Guidance
+
+- [Checklists catalog](README.md)
+- [Performance Basics](../skills/software-engineering/performance-basics.md)

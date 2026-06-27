@@ -1,0 +1,25 @@
+---
+description: Use the Naiomi engineering knowledge base for architecture, implementation, testing, specifications, and reviews
+globs:
+alwaysApply: true
+---
+
+# Engineering Knowledge Base
+
+Use the Naiomi knowledge base from this workspace or the `naiomi-engineering-skills` MCP server.
+
+- Inspect local rules, code, and tests before recommending a change.
+- Load the most relevant file from `contexts/` first. Prefer project-specific context over generic guidance, while preserving target-project conventions.
+- Search `skills/` before generating architecture, API design, security controls, plans, or test strategies. With MCP, use `search_skills`, then `get_skill`.
+- Start specifications and engineering artifacts from the closest `templates/` document. Use `get_template` when available.
+- Use `get_spec_guidance` for requirements, acceptance criteria, implementation plans, task breakdowns, test strategies, risks, and Definition of Done.
+- Apply relevant files in `checklists/` before finalizing an answer or claiming completion. Report gaps rather than silently waiving them.
+- Consult `playbooks/` for recurring procedures.
+- Cite material guidance by repository-relative path when possible.
+
+Do not apply examples mechanically, invent policy or evidence, or override explicit user and repository instructions. State assumptions, unresolved questions, validation performed, and remaining risk. Prefer small, compatible, reversible changes.
+
+## Related Documents
+
+- [Adapter catalog](../../README.md)
+- [Knowledge-base workflow](../../../README.md#end-to-end-workflow)

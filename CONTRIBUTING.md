@@ -71,3 +71,21 @@ Breaking changes to established standards, templates, or playbooks should explai
 - how existing users should migrate
 
 Small wording improvements do not need migration notes.
+
+## Validation
+
+Before submitting a change, run:
+
+```bash
+python scripts/check_required_sections.py
+python scripts/validate_markdown.py
+python scripts/generate_index.py --check
+```
+
+Run the MCP tests when changing indexed content, search behavior, loaders, tool contracts, or server packaging. See the [MCP development guide](mcp/README.md#development).
+
+## Related Documents
+
+- [Repository workflow](README.md#end-to-end-workflow)
+- [Knowledge Base Index](INDEX.md)
+- [Skill Writing Standard](standards/skill-writing-standard.md)

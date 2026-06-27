@@ -225,28 +225,26 @@ Example documents:
 
 ## `mcp/`
 
-Purpose: Prepare this knowledge base for structured access through Model Context Protocol clients and servers.
+Purpose: Provide structured, read-only access to this knowledge base through Model Context Protocol clients.
 
 What belongs here:
 
-- MCP resource schemas
-- server design notes
-- resource catalog definitions
-- retrieval strategy notes
-- integration experiments
-- capability maps
+- Python FastMCP server source and packaging
+- safe Markdown loaders and search
+- MCP tool definitions and tests
+- server usage and retrieval strategy documentation
 
 What does not belong here:
 
-- general standards unless represented as MCP resource metadata
+- general standards that belong in `standards/` or `skills/`
 - tool-specific adapters for non-MCP tools
 - production secrets or server credentials
 
 Example documents:
 
-- `mcp/resource-catalog.md`
-- `mcp/server-design.md`
-- `mcp/schema-notes.md`
+- `mcp/src/naiomi_engineering_skills_mcp/server.py`
+- `mcp/src/naiomi_engineering_skills_mcp/loaders.py`
+- `mcp/README.md`
 
 ## `adapters/`
 
@@ -269,11 +267,11 @@ What does not belong here:
 
 Example documents:
 
-- `adapters/copilot.md`
-- `adapters/claude.md`
-- `adapters/cursor.md`
-- `adapters/codex.md`
-- `adapters/spec-kit.md`
+- `adapters/copilot/copilot-instructions.md`
+- `adapters/claude/CLAUDE.md`
+- `adapters/cursor/rules/engineering-skills.mdc`
+- `adapters/codex/AGENTS.md`
+- `adapters/vscode/mcp.json`
 
 ## `scripts/`
 
@@ -325,3 +323,9 @@ Example documents:
 - `docs/repository-vision.md`
 - `docs/repository-structure.md`
 - `docs/roadmap.md`
+
+## Related Documents
+
+- [Repository README](../README.md)
+- [Knowledge Base Index](../INDEX.md)
+- [Contributing](../CONTRIBUTING.md)

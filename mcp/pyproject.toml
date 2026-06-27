@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "naiomi-engineering-skills-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for the Naiomi engineering knowledge base"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.27,<2",
+]
+
+[project.optional-dependencies]
+cli = ["mcp[cli]>=1.27,<2"]
+
+[project.scripts]
+naiomi-engineering-skills-mcp = "naiomi_engineering_skills_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naiomi_engineering_skills_mcp"]

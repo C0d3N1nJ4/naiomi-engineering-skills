@@ -64,4 +64,7 @@ Do not include secrets, tokens, or unnecessary personal data.
 ## Notes and Timeline
 
 - YYYY-MM-DD HH:MM TZ — [Observation/action by owner]
+## Related Guidance
 
+- [Templates catalog](README.md)
+- [Code Review Checklist](../checklists/code-review-checklist.md)

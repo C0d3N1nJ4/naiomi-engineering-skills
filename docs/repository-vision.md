@@ -32,9 +32,9 @@ Humans should be able to review, update, and govern the repository without needi
 
 Core guidance should be reusable across GitHub Copilot, Claude, Cursor, Codex, Spec Kit, MCP clients, and future tools. Tool-specific packaging belongs in `adapters/`.
 
-### MCP-Ready
+### MCP-Enabled
 
-The repository should gradually evolve toward structured discovery and retrieval through Model Context Protocol resources.
+The repository provides structured discovery and read-only retrieval through a Python FastMCP server while retaining direct Markdown access.
 
 ## Non-Goals
 
@@ -58,6 +58,12 @@ The repository separates knowledge by use:
 - `contexts/` packages background for assistants
 - `examples/` shows completed applications of the guidance
 - `adapters/` maps shared guidance into tool-specific formats
-- `mcp/` prepares structured access for MCP clients
+- `mcp/` provides structured access for MCP clients
 
 This separation should keep the repository understandable as it grows.
+
+## Related Documents
+
+- [Repository README](../README.md)
+- [Repository Structure](repository-structure.md)
+- [Roadmap](roadmap.md)

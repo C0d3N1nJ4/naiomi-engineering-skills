@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "naiomi-engineering-skills": {
+      "command": "/ABSOLUTE/PATH/TO/naiomi-engineering-skills/mcp/.venv/bin/naiomi-engineering-skills-mcp",
+      "args": [],
+      "env": {
+        "NAIOMI_SKILLS_ROOT": "/ABSOLUTE/PATH/TO/naiomi-engineering-skills"
+      }
+    }
+  }
+}
+

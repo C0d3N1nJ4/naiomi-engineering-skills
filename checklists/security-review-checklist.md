@@ -40,4 +40,7 @@ Use with a current threat model and organization policy; this is not a complianc
 
 - Decision: Approved / Approved with conditions / Blocked
 - Required actions and evidence: [Links]
+## Related Guidance
 
+- [Checklists catalog](README.md)
+- [Threat Modeling](../skills/security/threat-modeling.md)
