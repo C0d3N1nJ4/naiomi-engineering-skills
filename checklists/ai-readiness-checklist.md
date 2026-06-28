@@ -41,6 +41,7 @@ Use before releasing or materially changing an AI-enabled capability.
 
 - Decision: Ready / Ready with conditions / Not ready
 - Evidence, conditions, and owners: [Links]
+
 ## Related Guidance
 
 - [Checklists catalog](README.md)

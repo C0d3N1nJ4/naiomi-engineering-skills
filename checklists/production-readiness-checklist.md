@@ -47,6 +47,7 @@ Complete before exposing a new or materially changed production workload.
 - Launch owner: [Name]
 - Decision/date: [Go / Conditional go / No-go, YYYY-MM-DD]
 - Conditions: [Links]
+
 ## Related Guidance
 
 - [Checklists catalog](README.md)
