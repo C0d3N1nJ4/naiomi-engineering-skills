@@ -113,6 +113,7 @@ Delivered:
 - check internal links
 - document folder-placement rules and validate required skill placement
 - generate repository catalog and machine-readable skill registry
+- export native Agent Skills packages and verify them in CI
 
 Next candidates:
 

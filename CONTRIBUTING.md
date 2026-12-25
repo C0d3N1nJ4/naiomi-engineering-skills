@@ -82,6 +82,8 @@ python scripts/validate_markdown.py
 python scripts/generate_index.py --check
 python scripts/generate_skill_registry.py --check
 python -m unittest discover -s scripts/tests -v
+python scripts/generate_agent_skills.py
+python scripts/generate_agent_skills.py --check
 ```
 
 Regenerate the registry with `python scripts/generate_skill_registry.py` after changing skill metadata or adding, removing, or renaming a skill. Commit the generated registry along with its source changes.

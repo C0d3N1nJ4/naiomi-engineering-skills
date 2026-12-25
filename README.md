@@ -150,6 +150,18 @@ Example prompt:
 
 ---
 
+## Native Agent Skills
+
+For assistants supporting the [Agent Skills specification](https://agentskills.io/specification), generate portable skill packages without an MCP server:
+
+```bash
+python scripts/generate_agent_skills.py
+```
+
+The generated folders in `dist/agent-skills/` each contain a `SKILL.md` manifest, the full original guidance, and the repository license. Choose the folders relevant to your project and copy them into the assistant's supported skills directory. See the [adapter guide](adapters/README.md#native-agent-skills) for installation examples.
+
+Generated packages are not checked into Git. Edit the canonical Markdown under `skills/`, regenerate the registry when metadata changes, and export again.
+
 ## MCP Server
 
 The repository includes a **read-only FastMCP server** that exposes the engineering knowledge base to compatible AI assistants.

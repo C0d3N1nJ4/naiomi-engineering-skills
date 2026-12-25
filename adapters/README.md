@@ -24,6 +24,33 @@ Replace both `/ABSOLUTE/PATH/TO/naiomi-engineering-skills` placeholders with the
 
 After connecting the server, call `list_documents` with `collection` set to `contexts` and use the returned path with `get_context`. This verifies that the server reads the knowledge-base checkout independently of the consuming workspace.
 
+## Native Agent Skills
+
+From the knowledge-base checkout, run:
+
+```bash
+python scripts/generate_skill_registry.py --check
+python scripts/generate_agent_skills.py
+```
+
+Each folder under `dist/agent-skills/` is a standalone native skill, for example `naiomi-architecture-hexagonal-architecture/`. Copy the whole folder (including `SKILL.md` and `LICENSE`) into a compatible client's project-level skills directory.
+
+- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills): `.github/skills/` or `.agents/skills/`.
+- [Codex](https://developers.openai.com/codex/skills): `.agents/skills/`.
+- [Claude Code](https://code.claude.com/docs/en/skills): `.claude/skills/`.
+
+For example, a project-level Copilot installation on macOS/Linux:
+
+```bash
+mkdir -p /path/to/my-project/.github/skills
+cp -R dist/agent-skills/naiomi-architecture-hexagonal-architecture \
+  /path/to/my-project/.github/skills/
+```
+
+Review existing installations before copying; do not overwrite locally customized skills. Ask the assistant to apply the selected skill to a concrete task. Native discovery depends on the client supporting the open format; MCP is optional, and the original adapters still work.
+
+The exporter preserves the full skill instructions. Links to other repository documents resolve to the public repository's canonical main-branch pages, so the core skill can be used offline while following optional links requires access. Use a fresh export directory after renaming or removing skills; the exporter refuses unexpected entries rather than deleting files.
+
 ## Shared Behavior
 
 Every adapter instructs assistants to:

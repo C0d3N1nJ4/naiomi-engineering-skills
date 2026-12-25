@@ -31,7 +31,11 @@ jobs:
         run: python scripts/generate_index.py --check
       - name: Check generated skill registry
         run: python scripts/generate_skill_registry.py --check
-      - name: Run registry tests
+      - name: Run generator tests
         run: python -m unittest discover -s scripts/tests -v
+      - name: Generate and verify native Agent Skills
+        run: |
+          python scripts/generate_agent_skills.py
+          python scripts/generate_agent_skills.py --check
       - name: Compile Python
         run: python -m compileall -q scripts mcp/src mcp/tests
