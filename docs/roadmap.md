@@ -114,6 +114,7 @@ Delivered:
 - document folder-placement rules and validate required skill placement
 - generate repository catalog and machine-readable skill registry
 - export native Agent Skills packages and verify them in CI
+- define curated role-based skill packs and support selective export
 
 Next candidates:
 
@@ -135,7 +136,7 @@ Delivered:
 - map folders to resource types
 - define document metadata for discoverability
 - implement a read-only Python FastMCP server
-- expose skills, templates, checklists, playbooks, contexts, and Spec Kit guidance as tools
+- expose skills, templates, checklists, playbooks, contexts, curated skill packs, and Spec Kit guidance as tools
 - document client integration patterns
 
 Next candidates:
@@ -159,7 +160,7 @@ Long-term improvements may include:
 - generated adapter files from canonical source documents
 - compatibility tests for assistant-specific instruction formats
 - versioned knowledge bundles
-- curated skill packs for common engineering roles
+- expand curated skill packs as new engineering domains are added
 - reusable diagrams that explain collaboration patterns between humans and assistants
 
 ## Related Documents

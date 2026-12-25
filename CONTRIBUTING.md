@@ -84,9 +84,14 @@ python scripts/generate_skill_registry.py --check
 python -m unittest discover -s scripts/tests -v
 python scripts/generate_agent_skills.py
 python scripts/generate_agent_skills.py --check
+python scripts/generate_agent_skills.py --list-packs
+python scripts/generate_agent_skills.py --pack backend-engineer
+python scripts/generate_agent_skills.py --pack backend-engineer --check
 ```
 
 Regenerate the registry with `python scripts/generate_skill_registry.py` after changing skill metadata or adding, removing, or renaming a skill. Commit the generated registry along with its source changes.
+
+Maintain role packs in `skills/packs.json`; use unique, existing registry IDs in the intended order. Remove or migrate a pack member when renaming its skill. Keep role packs focused and validate all references through the generator tests.
 
 Run the MCP tests when changing indexed content, search behavior, loaders, tool contracts, or server packaging. See the [MCP development guide](mcp/README.md#development).
 

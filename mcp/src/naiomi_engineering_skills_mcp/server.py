@@ -16,6 +16,7 @@ from .loaders import (
 )
 from .models import error_result
 from .search import keyword_search
+from .packs import load_skill_packs, select_skill_pack
 
 mcp = FastMCP(
     "Naiomi Engineering Skills",
@@ -93,6 +94,35 @@ def get_playbook(path: str) -> dict[str, Any]:
 def get_context(path: str) -> dict[str, Any]:
     """Get project-specific engineering guidance by name or repository-relative path."""
     return _get("contexts", path)
+
+
+@mcp.tool()
+def list_skill_packs() -> dict[str, Any]:
+    """List curated engineering role packs and their skill counts."""
+    try:
+        packs = load_skill_packs(_settings().repository_root)
+        return {"ok": True, "count": len(packs), "packs": [pack.metadata() for pack in packs.values()]}
+    except ValueError as exc:
+        return error_result(str(exc))
+    except (OSError, UnicodeError):
+        return error_result("The skill pack catalog could not be read.")
+
+
+@mcp.tool()
+def get_skill_pack(pack_id: str) -> dict[str, Any]:
+    """Get an ordered pack of skill metadata and paths; load selected content with get_skill."""
+    try:
+        settings = _settings()
+        pack = select_skill_pack(settings.repository_root, pack_id)
+        documents = [
+            {"id": skill_id, **load_document(settings, "skills", f"{skill_id}.md").metadata()}
+            for skill_id in pack.skill_ids
+        ]
+        return {"ok": True, "pack": {**pack.metadata(), "skills": documents}}
+    except (DocumentNotFoundError, UnsafePathError, ValueError) as exc:
+        return error_result(str(exc))
+    except (OSError, UnicodeError):
+        return error_result("The skill pack could not be read.")
 
 
 @mcp.tool()

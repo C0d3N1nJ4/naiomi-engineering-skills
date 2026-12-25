@@ -162,6 +162,28 @@ The generated folders in `dist/agent-skills/` each contain a `SKILL.md` manifest
 
 Generated packages are not checked into Git. Edit the canonical Markdown under `skills/`, regenerate the registry when metadata changes, and export again.
 
+## Curated skill packs
+
+Choose a role-specific starting point rather than installing every skill.
+
+| Pack ID | Focus |
+| --- | --- |
+| `software-architect` | Domain modelling, architectural decisions, integration and design risks |
+| `backend-engineer` | Java, Spring Boot, REST APIs and reliable services |
+| `ai-engineer` | Agents, MCP, RAG, evaluation and AI security |
+| `quality-engineer` | Acceptance criteria, testing strategy, quality gates and evidence |
+| `platform-engineer` | Configuration, observability, delivery and operational security |
+| `security-engineer` | Threat modelling, identity, secure APIs and AI security |
+
+```bash
+python scripts/generate_agent_skills.py --list-packs
+python scripts/generate_agent_skills.py --pack backend-engineer
+```
+
+The example exports only the backend pack into `dist/agent-skill-packs/backend-engineer/`. Copy the relevant skill folders to your assistant's skills directory. The [pack catalog](skills/packs.json) defines the ordered skill IDs; packs can overlap intentionally and do not replace project context. The platform pack uses existing operational guidance; dedicated Docker, Kubernetes and infrastructure skills remain future additions.
+
+With MCP, use `list_skill_packs` and `get_skill_pack`, then load relevant skills by the returned paths.
+
 ## MCP Server
 
 The repository includes a **read-only FastMCP server** that exposes the engineering knowledge base to compatible AI assistants.
@@ -177,7 +199,7 @@ The MCP server provides:
 
 Current features include:
 
-* Nine MCP tools, including project context retrieval
+* Eleven MCP tools, including project context and skill pack retrieval
 * Markdown-only keyword search
 * Read-only access
 * Path traversal protection
