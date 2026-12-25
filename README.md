@@ -181,7 +181,7 @@ python scripts/generate_agent_skills.py --list-packs
 python scripts/generate_agent_skills.py --pack backend-engineer
 ```
 
-The example exports only the backend pack into `dist/agent-skill-packs/backend-engineer/`. Copy the relevant skill folders to your assistant's skills directory. The [pack catalog](skills/packs.json) defines the ordered skill IDs; packs can overlap intentionally and do not replace project context. The platform pack uses existing operational guidance; dedicated Docker, Kubernetes and infrastructure skills remain future additions.
+The example exports only the backend pack into `dist/agent-skill-packs/backend-engineer/`. Copy the relevant skill folders to your assistant's skills directory. The [pack catalog](skills/packs.json) defines the ordered skill IDs; packs can overlap intentionally and do not replace project context. The platform pack includes dedicated Docker, Kubernetes, Terraform, GitHub Actions, GitOps, Google Cloud, OpenTelemetry and site reliability engineering guidance.
 
 With MCP, use `list_skill_packs` and `get_skill_pack`, then load relevant skills by the returned paths.
 

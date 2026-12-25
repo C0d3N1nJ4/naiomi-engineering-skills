@@ -22,6 +22,7 @@ With the [MCP server](../mcp/README.md), call `recommend_skills` for task-based 
 | [Architecture](architecture/) | System structure, boundaries, events, domains, and service decomposition |
 | [Distributed Systems](distributed-systems/) | Event publication, compensation, transaction coordination, and caching |
 | [Java](java/) | Modern Java language and Gradle practices |
+| [Platform Engineering](platform-engineering/) | Containers, Kubernetes, infrastructure as code, CI/CD, GitOps, cloud, telemetry, and reliability |
 | [Security](security/) | Identity, authorization, secrets, privacy, threats, and secure coding |
 | [Software Engineering](software-engineering/) | Code quality, testing, errors, observability, and performance |
 | [Spec Kit](spec-kit/) | Specifications, requirements, criteria, plans, tasks, tests, risks, and done |

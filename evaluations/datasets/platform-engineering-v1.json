@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "dataset_id": "platform-engineering-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "docker",
+      "task": "Create a multi-stage Dockerfile with non-root runtime and minimal image layers",
+      "expected_skill_ids": [
+        "platform-engineering/docker"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "kubernetes",
+      "task": "Review Kubernetes Deployment startup readiness liveness probes resource requests and rolling updates",
+      "expected_skill_ids": [
+        "platform-engineering/kubernetes"
+      ],
+      "pack_id": "platform-engineer",
+      "context_path": "contexts/kubernetes-microservice.md"
+    },
+    {
+      "id": "terraform",
+      "task": "Review Terraform module remote state locking and destructive plan replacements",
+      "expected_skill_ids": [
+        "platform-engineering/terraform"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "github-actions",
+      "task": "Secure GitHub Actions workflow permissions pinned actions OIDC and untrusted pull request triggers",
+      "expected_skill_ids": [
+        "platform-engineering/github-actions"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "gitops",
+      "task": "Design GitOps promotion with Argo CD reconciliation desired state drift and immutable image digests",
+      "expected_skill_ids": [
+        "platform-engineering/gitops"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "google-cloud",
+      "task": "Deploy Cloud Run service on Google Cloud with Cloud SQL Secret Manager and scoped service account",
+      "expected_skill_ids": [
+        "platform-engineering/google-cloud"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "opentelemetry",
+      "task": "Instrument OpenTelemetry OTLP collector trace context propagation metrics and sampling",
+      "expected_skill_ids": [
+        "platform-engineering/opentelemetry"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "site-reliability-engineering",
+      "task": "Define an SLO error budget and multi-window burn-rate alerts for site reliability engineering",
+      "expected_skill_ids": [
+        "platform-engineering/site-reliability-engineering"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "ceramics",
+      "task": "Ancient pottery glazing pigments",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "ornithology",
+      "task": "Migratory bird feather plumage",
+      "expected_skill_ids": []
+    }
+  ]
+}
