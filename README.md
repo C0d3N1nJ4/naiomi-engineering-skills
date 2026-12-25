@@ -170,11 +170,12 @@ Choose a role-specific starting point rather than installing every skill.
 | Pack ID | Focus |
 | --- | --- |
 | `software-architect` | Domain modelling, architectural decisions, integration and design risks |
-| `backend-engineer` | Java, Spring Boot, REST APIs and reliable services |
+| `backend-engineer` | Java, Spring Boot, Kotlin, Python, REST APIs and reliable services |
 | `ai-engineer` | Agents, MCP, RAG, evaluation and AI security |
 | `quality-engineer` | Acceptance criteria, testing strategy, quality gates and evidence |
 | `platform-engineer` | Configuration, observability, delivery and operational security |
 | `security-engineer` | Threat modelling, identity, secure APIs and AI security |
+| `frontend-engineer` | TypeScript, JavaScript, SvelteKit, React, accessibility and browser testing |
 
 ```bash
 python scripts/generate_agent_skills.py --list-packs

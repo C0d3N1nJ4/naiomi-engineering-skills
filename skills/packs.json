@@ -29,7 +29,7 @@
     {
       "id": "backend-engineer",
       "title": "Backend Engineer",
-      "description": "Design, implement and validate reliable Java and Spring Boot services, APIs and persistence.",
+      "description": "Design, implement and validate reliable backend services, APIs and persistence using Java, Spring Boot, Kotlin or Python as appropriate.",
       "skill_ids": [
         "java/java-21-guidelines",
         "java/java-25-guidelines",
@@ -53,7 +53,9 @@
         "distributed-systems/transactional-outbox",
         "distributed-systems/saga-pattern",
         "distributed-systems/distributed-transactions",
-        "distributed-systems/caching"
+        "distributed-systems/caching",
+        "programming-languages/kotlin",
+        "programming-languages/python"
       ]
     },
     {
@@ -153,6 +155,26 @@
         "security/prompt-injection",
         "ai-engineering/ai-security",
         "ai-engineering/guardrails"
+      ]
+    },
+    {
+      "id": "frontend-engineer",
+      "title": "Frontend Engineer",
+      "description": "Design accessible web applications using typed interfaces, reusable components, clear state ownership, frontend architecture and browser testing.",
+      "skill_ids": [
+        "programming-languages/typescript",
+        "programming-languages/javascript",
+        "frontend-engineering/sveltekit",
+        "frontend-engineering/react",
+        "frontend-engineering/web-accessibility",
+        "frontend-engineering/frontend-architecture",
+        "testing/playwright",
+        "testing/contract-testing",
+        "api-design/rest-api-design",
+        "api-design/api-security",
+        "security/secure-coding",
+        "software-engineering/performance-basics",
+        "spec-kit/acceptance-criteria-guidance"
       ]
     }
   ]

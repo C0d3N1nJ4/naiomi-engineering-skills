@@ -14,6 +14,7 @@ Contexts are assistant-loadable project profiles. They combine architecture, lay
 | [Spring Boot Batch](spring-boot-batch.md) | Finite, restartable bulk-processing jobs |
 | [Apache Kafka Platform](kafka-platform.md) | Framework-neutral Kafka event streaming, governance, and operations |
 | [Android Compose App](android-compose-app.md) | Kotlin applications using Jetpack Compose |
+| [Web Application](web-application.md) | Browser-facing frontend applications using SvelteKit, React or similar frameworks |
 | [WordPress Plugin](wordpress-plugin.md) | Distributable WordPress extensions |
 | [AI Agent Platform](ai-agent-platform.md) | Tool-using agent runtimes and control planes |
 | [RAG System](rag-system.md) | Evidence-grounded retrieval and generation |

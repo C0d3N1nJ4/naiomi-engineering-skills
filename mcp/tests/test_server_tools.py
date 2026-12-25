@@ -133,7 +133,7 @@ class ServerToolTests(unittest.TestCase):
             pack_id="security-engineer", limit=1,
         )
         self.assertTrue(result["ok"])
-        self.assertEqual("metadata-weighted-keyword-v1", result["strategy"])
+        self.assertEqual("metadata-weighted-keyword-v2", result["strategy"])
         self.assertEqual(1, result["count"])
         recommendation = result["results"][0]
         self.assertEqual("skills/security/auth.md", recommendation["path"])

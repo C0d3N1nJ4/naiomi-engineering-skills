@@ -64,6 +64,20 @@ class RecommendationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recommend([self.auth], "identity", limit=0)
 
+    def test_multiword_request_requires_corroborating_evidence_or_title(self) -> None:
+        frontend = skill("ui", "SvelteKit", "Design web rendering.", "Debug SSR hydration.")
+        baking = "Sourdough ciabatta hydration yeast"
+        self.assertEqual([], recommend([frontend], baking))
+        self.assertEqual([frontend.path], [r["path"] for r in recommend([frontend], "SSR hydration")])
+        self.assertEqual([frontend.path], [r["path"] for r in recommend([frontend], "SvelteKit migration")])
+        self.assertEqual([frontend.path], [r["path"] for r in recommend([frontend], "hydration")])
+
+    def test_secondary_matches_remain_after_task_anchor(self) -> None:
+        frontend = skill("ui", "SvelteKit", "Design web rendering.", "Debug SSR hydration.")
+        rendering = skill("render", "Rendering", "Design rendering.", "Investigate hydration.")
+        result = recommend([frontend, rendering], "SvelteKit SSR hydration")
+        self.assertEqual({frontend.path, rendering.path}, {r["path"] for r in result})
+
     def test_repository_skill_discovery_smoke_cases(self) -> None:
         root = Path(__file__).resolve().parents[2]
         settings = Settings(repository_root=root)

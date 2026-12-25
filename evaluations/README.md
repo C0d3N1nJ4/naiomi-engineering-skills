@@ -1,5 +1,7 @@
 # Engineering Skill Evaluation
 
+The current keyword strategy (v2) adds a task-level abstention gate: multi-keyword requests require a title match or two matched terms in at least one candidate. This is a conservative heuristic, not semantic intent recognition.
+
 The evaluation framework measures whether the recommendation engine returns useful engineering skills for a task. It uses the same task/context/pack selection service as the MCP tool, without starting an MCP server or requiring an LLM.
 
 ## Run the benchmark
@@ -43,6 +45,12 @@ The [platform engineering benchmark](datasets/platform-engineering-v1.json) cove
 
 ```bash
 python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/platform-engineering-v1.json --json-output dist/evaluations/platform-engineering.json --markdown-output dist/evaluations/platform-engineering.md
+```
+
+The [language and frontend benchmark](datasets/language-frontend-v1.json) covers four language guides, four frontend guides, and two unrelated tasks. It measures focused discovery without assessing implementation correctness or serving as an independent holdout.
+
+```bash
+python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/language-frontend-v1.json --json-output dist/evaluations/language-frontend.json --markdown-output dist/evaluations/language-frontend.md
 ```
 
 Supply a different benchmark using `--dataset path/to/dataset.json`. Use `--json-output` and `--markdown-output` to choose output paths. The evaluator rejects unknown or duplicate labels, duplicate case IDs, out-of-pack labels and invalid thresholds.

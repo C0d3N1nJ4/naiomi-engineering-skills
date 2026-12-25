@@ -42,12 +42,16 @@ jobs:
           python scripts/generate_agent_skills.py --pack backend-engineer --check
           python scripts/generate_agent_skills.py --pack platform-engineer
           python scripts/generate_agent_skills.py --pack platform-engineer --check
+          python scripts/generate_agent_skills.py --pack frontend-engineer
+          python scripts/generate_agent_skills.py --pack frontend-engineer --check
       - name: Evaluate skill discovery
         run: python scripts/evaluate_skill_discovery.py
       - name: Evaluate testing and distributed systems discovery
         run: python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/testing-distributed-systems-v1.json --json-output dist/evaluations/testing-distributed-systems.json --markdown-output dist/evaluations/testing-distributed-systems.md
       - name: Evaluate platform engineering discovery
         run: python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/platform-engineering-v1.json --json-output dist/evaluations/platform-engineering.json --markdown-output dist/evaluations/platform-engineering.md
+      - name: Evaluate language and frontend discovery
+        run: python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/language-frontend-v1.json --json-output dist/evaluations/language-frontend.json --markdown-output dist/evaluations/language-frontend.md
       - name: Publish skill discovery scorecard
         if: always()
         run: |
@@ -59,6 +63,9 @@ jobs:
           fi
           if [ -f dist/evaluations/platform-engineering.md ]; then
             cat dist/evaluations/platform-engineering.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f dist/evaluations/language-frontend.md ]; then
+            cat dist/evaluations/language-frontend.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Compile Python
         run: python -m compileall -q scripts mcp/src mcp/tests

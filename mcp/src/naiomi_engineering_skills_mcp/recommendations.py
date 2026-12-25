@@ -13,7 +13,7 @@ from .loaders import iter_documents, load_document, normalize_requested_path
 from .models import Document
 from .packs import select_skill_pack
 
-STRATEGY = "metadata-weighted-keyword-v1"
+STRATEGY = "metadata-weighted-keyword-v2"
 TOKEN = re.compile(r"[a-z0-9]+")
 SECTION = re.compile(r"^## (.+?)\s*$")
 FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
@@ -140,12 +140,18 @@ def recommend(
         frequencies.update(set().union(*fields.values()))
     linked = _context_links(context)
     ranked: list[dict[str, Any]] = []
+    has_task_anchor = False
 
     for document, fields, sections in metadata:
         matches = {field: sorted(terms & tokens) for field, tokens in fields.items()}
         matched_terms = set().union(*(set(values) for values in matches.values()))
         if not matched_terms:
             continue
+        # A multi-word request needs corroborating evidence in at least one
+        # candidate, or an explicit title match. A lone ambiguous metadata
+        # term (e.g. hydration) is insufficient to establish task relevance.
+        if matches["title"] or len(matched_terms) >= 2 or len(terms) == 1:
+            has_task_anchor = True
         # Count each task term once, using its strongest field. Rare terms carry
         # more weight; long documents cannot win by repeating a keyword.
         task_score = sum(
@@ -167,6 +173,8 @@ def recommend(
             "when_not_to_use": sections.get("When Not To Use This", ""),
         })
 
+    if not has_task_anchor:
+        return []
     ranked.sort(key=lambda result: (-result["score"], result["path"]))
     return ranked[:limit]
 
