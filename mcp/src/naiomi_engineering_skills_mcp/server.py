@@ -16,7 +16,7 @@ from .loaders import (
 )
 from .models import error_result
 from .search import keyword_search
-from .recommendations import STRATEGY, recommend
+from .recommendations import recommend_for_task
 from .packs import load_skill_packs, select_skill_pack
 
 mcp = FastMCP(
@@ -81,26 +81,10 @@ def recommend_skills(
     Use get_skill for the full guidance of selected results.
     """
     try:
-        settings = _settings()
-        documents = iter_documents(settings, "skills")
-        context = None
-        if context_path is not None:
-            context = load_document(
-                settings, "contexts", normalize_requested_path("contexts", context_path)
-            )
-        if pack_id is not None:
-            pack = select_skill_pack(settings.repository_root, pack_id)
-            allowed = {f"skills/{skill_id}.md" for skill_id in pack.skill_ids}
-            documents = [document for document in documents if document.path in allowed]
-        results = recommend(documents, task, context=context, limit=min(limit, settings.max_results))
-        return {
-            "ok": True,
-            "strategy": STRATEGY,
-            "context_path": context.path if context else None,
-            "pack_id": pack_id,
-            "count": len(results),
-            "results": results,
-        }
+        result = recommend_for_task(
+            _settings(), task, context_path=context_path, pack_id=pack_id, limit=limit
+        )
+        return {"ok": True, **result}
     except (DocumentNotFoundError, UnsafePathError, ValueError) as exc:
         return error_result(str(exc))
     except (OSError, UnicodeError):

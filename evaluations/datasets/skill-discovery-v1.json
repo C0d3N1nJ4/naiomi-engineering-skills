@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "dataset_id": "skill-discovery-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "payment-idempotency",
+      "task": "Implement idempotency for retried payment API requests and prevent duplicate side effects",
+      "expected_skill_ids": [
+        "api-design/idempotency",
+        "api-design/error-response-design"
+      ],
+      "context_path": "contexts/spring-boot-api.md",
+      "pack_id": "backend-engineer"
+    },
+    {
+      "id": "api-compatibility",
+      "task": "Design REST API versioning and backward-compatible OpenAPI contracts",
+      "expected_skill_ids": [
+        "api-design/api-versioning",
+        "api-design/openapi-guidelines",
+        "api-design/rest-api-design"
+      ]
+    },
+    {
+      "id": "spring-persistence",
+      "task": "Implement Spring Boot data access, transaction boundaries and database migration testing",
+      "expected_skill_ids": [
+        "spring-boot/data-access-guidelines",
+        "spring-boot/testing-guidelines"
+      ],
+      "context_path": "contexts/spring-boot-api.md",
+      "pack_id": "backend-engineer"
+    },
+    {
+      "id": "spring-tests",
+      "task": "Test Spring Boot MVC controllers using integration tests and slice tests",
+      "expected_skill_ids": [
+        "spring-boot/testing-guidelines",
+        "software-engineering/testing-pyramid"
+      ],
+      "context_path": "contexts/spring-boot-api.md"
+    },
+    {
+      "id": "java-language",
+      "task": "Use Java 25 records and sealed classes when modelling immutable domain types",
+      "expected_skill_ids": [
+        "java/java-25-guidelines",
+        "java/records",
+        "java/sealed-classes"
+      ],
+      "context_path": "contexts/java-library.md"
+    },
+    {
+      "id": "hexagonal",
+      "task": "Design hexagonal architecture with ports and adapters and domain boundaries",
+      "expected_skill_ids": [
+        "architecture/hexagonal-architecture",
+        "architecture/domain-driven-design",
+        "architecture/clean-architecture"
+      ],
+      "pack_id": "software-architect"
+    },
+    {
+      "id": "monolith",
+      "task": "Choose a modular monolith instead of microservices and assess deployment trade-offs",
+      "expected_skill_ids": [
+        "architecture/modular-monolith",
+        "architecture/microservices",
+        "spec-kit/risk-assessment-guidance"
+      ],
+      "pack_id": "software-architect"
+    },
+    {
+      "id": "event-driven",
+      "task": "Design event-driven asynchronous messaging with duplicate delivery and idempotent consumers",
+      "expected_skill_ids": [
+        "architecture/event-driven-architecture",
+        "api-design/idempotency"
+      ],
+      "context_path": "contexts/kafka-platform.md"
+    },
+    {
+      "id": "cqrs",
+      "task": "Decide whether CQRS and event sourcing suit an audit-heavy system with read projections",
+      "expected_skill_ids": [
+        "architecture/cqrs",
+        "architecture/event-sourcing"
+      ]
+    },
+    {
+      "id": "rag",
+      "task": "Build a RAG pipeline with retrieval, vector embeddings and a vector database",
+      "expected_skill_ids": [
+        "ai-engineering/rag-guidelines",
+        "ai-engineering/embeddings",
+        "ai-engineering/vector-databases"
+      ],
+      "context_path": "contexts/rag-system.md",
+      "pack_id": "ai-engineer"
+    },
+    {
+      "id": "agent-tools",
+      "task": "Design an agent with safe tool calling using Model Context Protocol (MCP)",
+      "expected_skill_ids": [
+        "agentic-ai/tool-calling",
+        "agentic-ai/mcp",
+        "agentic-ai/agent-design"
+      ],
+      "context_path": "contexts/ai-agent-platform.md",
+      "pack_id": "ai-engineer"
+    },
+    {
+      "id": "agent-memory",
+      "task": "Design agent memory retention and context engineering to keep model context bounded",
+      "expected_skill_ids": [
+        "agentic-ai/memory",
+        "ai-engineering/context-engineering"
+      ],
+      "context_path": "contexts/ai-agent-platform.md"
+    },
+    {
+      "id": "ai-security",
+      "task": "Prevent prompt injection and apply guardrails to untrusted model inputs and tool outputs",
+      "expected_skill_ids": [
+        "security/prompt-injection",
+        "ai-engineering/ai-security",
+        "ai-engineering/guardrails"
+      ],
+      "context_path": "contexts/ai-agent-platform.md",
+      "pack_id": "ai-engineer"
+    },
+    {
+      "id": "ai-evaluation",
+      "task": "Evaluate LLM application quality with reproducible datasets, regression metrics and model monitoring",
+      "expected_skill_ids": [
+        "ai-engineering/evaluation",
+        "ai-engineering/llmops"
+      ],
+      "pack_id": "ai-engineer"
+    },
+    {
+      "id": "a2a",
+      "task": "Coordinate independent agents with Agent-to-Agent A2A interoperability and task delegation",
+      "expected_skill_ids": [
+        "agentic-ai/a2a",
+        "agentic-ai/multi-agent-systems"
+      ],
+      "pack_id": "ai-engineer"
+    },
+    {
+      "id": "identity",
+      "task": "Implement OAuth2 OIDC authentication and enforce authorization for API access",
+      "expected_skill_ids": [
+        "security/oauth2-oidc",
+        "security/authentication",
+        "security/authorization"
+      ],
+      "context_path": "contexts/spring-boot-security.md",
+      "pack_id": "security-engineer"
+    },
+    {
+      "id": "secret-handling",
+      "task": "Manage secrets and avoid exposing personally identifiable information in logs under GDPR",
+      "expected_skill_ids": [
+        "security/secrets-management",
+        "security/pii-gdpr",
+        "software-engineering/logging"
+      ]
+    },
+    {
+      "id": "threat-review",
+      "task": "Threat model a public API and check OWASP vulnerabilities and API security controls",
+      "expected_skill_ids": [
+        "security/threat-modeling",
+        "security/owasp-top-10",
+        "api-design/api-security"
+      ],
+      "pack_id": "security-engineer"
+    },
+    {
+      "id": "test-strategy",
+      "task": "Define a risk-based testing strategy and acceptance criteria for a feature",
+      "expected_skill_ids": [
+        "spec-kit/testing-strategy-guidance",
+        "spec-kit/acceptance-criteria-guidance",
+        "spec-kit/risk-assessment-guidance"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "test-pyramid",
+      "task": "Choose unit, integration and end-to-end testing levels and apply the testing pyramid",
+      "expected_skill_ids": [
+        "software-engineering/testing-pyramid",
+        "spec-kit/testing-strategy-guidance"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "requirements",
+      "task": "Break down product requirements into acceptance criteria, implementation tasks and definition of done",
+      "expected_skill_ids": [
+        "spec-kit/requirements-guidance",
+        "spec-kit/acceptance-criteria-guidance",
+        "spec-kit/task-breakdown-guidance",
+        "spec-kit/definition-of-done"
+      ]
+    },
+    {
+      "id": "observability",
+      "task": "Add structured logging, traces, metrics and observability to a Spring Boot service",
+      "expected_skill_ids": [
+        "software-engineering/logging",
+        "software-engineering/observability",
+        "spring-boot/observability-guidelines"
+      ],
+      "context_path": "contexts/kubernetes-microservice.md",
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "performance",
+      "task": "Investigate application performance bottlenecks, latency and resource usage with measurements",
+      "expected_skill_ids": [
+        "software-engineering/performance-basics",
+        "software-engineering/observability"
+      ],
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "configuration",
+      "task": "Externalize Spring Boot configuration and securely manage environment-specific secrets",
+      "expected_skill_ids": [
+        "spring-boot/configuration-guidelines",
+        "security/secrets-management"
+      ],
+      "context_path": "contexts/spring-boot-api.md",
+      "pack_id": "platform-engineer"
+    },
+    {
+      "id": "no-match-botany",
+      "task": "Photosynthesis chlorophyll stomata",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "no-match-baking",
+      "task": "Sourdough ciabatta hydration yeast",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "no-match-astronomy",
+      "task": "Astronomy nebula constellation exoplanets",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "no-match-art",
+      "task": "Watercolour gouache landscape pigments",
+      "expected_skill_ids": []
+    }
+  ]
+}

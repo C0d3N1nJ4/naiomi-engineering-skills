@@ -8,7 +8,10 @@ import re
 from collections import Counter
 from typing import Any
 
+from .config import Settings
+from .loaders import iter_documents, load_document, normalize_requested_path
 from .models import Document
+from .packs import select_skill_pack
 
 STRATEGY = "metadata-weighted-keyword-v1"
 TOKEN = re.compile(r"[a-z0-9]+")
@@ -166,3 +169,32 @@ def recommend(
 
     ranked.sort(key=lambda result: (-result["score"], result["path"]))
     return ranked[:limit]
+
+
+def recommend_for_task(
+    settings: Settings,
+    task: str,
+    *,
+    context_path: str | None = None,
+    pack_id: str | None = None,
+    limit: int = 5,
+) -> dict[str, Any]:
+    """Apply the same context and pack scope for MCP and offline evaluations."""
+    documents = iter_documents(settings, "skills")
+    context = None
+    if context_path is not None:
+        context = load_document(
+            settings, "contexts", normalize_requested_path("contexts", context_path)
+        )
+    if pack_id is not None:
+        pack = select_skill_pack(settings.repository_root, pack_id)
+        allowed = {f"skills/{skill_id}.md" for skill_id in pack.skill_ids}
+        documents = [document for document in documents if document.path in allowed]
+    results = recommend(documents, task, context=context, limit=min(limit, settings.max_results))
+    return {
+        "strategy": STRATEGY,
+        "context_path": context.path if context else None,
+        "pack_id": pack_id,
+        "count": len(results),
+        "results": results,
+    }

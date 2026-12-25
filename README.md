@@ -24,6 +24,7 @@ The repository is **not** a software library. It is a version-controlled enginee
 | Directory     | Purpose                                                                                                   |
 | ------------- | --------------------------------------------------------------------------------------------------------- |
 | `skills/`     | Reusable engineering guidance, patterns, and best practices.                                              |
+| `evaluations/` | Versioned evaluation datasets and guidance for measuring retrieval quality.                              |
 | `contexts/`   | Project-specific context that tailors guidance for different application types.                           |
 | `templates/`  | Reusable templates for specifications, ADRs, RFCs, implementation plans, and other engineering documents. |
 | `checklists/` | Review, testing, security, production, and release checklists.                                            |
@@ -258,6 +259,16 @@ python scripts/generate_skill_registry.py
 The [skill registry](skills/registry.json) contains stable skill IDs, categories, canonical source paths, titles, descriptions, and usage boundaries. It is generated from the Markdown skills and checked for drift in CI; do not edit it manually.
 
 ---
+
+## Skill discovery evaluation
+
+Run the versioned offline benchmark to measure recommendation relevance and detect regressions:
+
+```bash
+python scripts/evaluate_skill_discovery.py
+```
+
+The evaluator produces JSON and Markdown reports and enforces minimum relevance and abstention thresholds in CI. See the [evaluation guide](evaluations/README.md) for the dataset, metrics, and how to add cases.
 
 ## Contributing
 

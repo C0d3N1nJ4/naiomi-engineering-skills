@@ -139,10 +139,11 @@ Delivered:
 - expose skills, templates, checklists, playbooks, contexts, curated skill packs, and Spec Kit guidance as tools
 - document client integration patterns
 - rank task-based recommendations using canonical metadata, explicit project-context links and optional role-pack scope
+- benchmark retrieval against a versioned labelled dataset with regression gates and CI scorecards
 
 Next candidates:
 
-- benchmark recommendation relevance against a versioned evaluation dataset
+- extend evaluation with independent holdout cases and live-model skill-adherence rubrics
 - add evaluated semantic or hybrid search with deterministic keyword fallback
 - add release and compatibility testing across supported MCP clients
 
