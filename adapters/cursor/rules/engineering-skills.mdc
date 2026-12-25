@@ -9,7 +9,7 @@ alwaysApply: true
 Use the Naiomi knowledge base from this workspace or the `naiomi-engineering-skills` MCP server.
 
 - Inspect local rules, code, and tests before recommending a change.
-- Load the most relevant file from `contexts/` first. Prefer project-specific context over generic guidance, while preserving target-project conventions.
+- Load the most relevant file from `contexts/` first. With MCP, call `list_documents(collection="contexts")` and load the selected path with `get_context`. Prefer project-specific context over generic guidance, while preserving target-project conventions.
 - Search `skills/` before generating architecture, API design, security controls, plans, or test strategies. With MCP, use `search_skills`, then `get_skill`.
 - Start specifications and engineering artifacts from the closest `templates/` document. Use `get_template` when available.
 - Use `get_spec_guidance` for requirements, acceptance criteria, implementation plans, task breakdowns, test strategies, risks, and Definition of Done.

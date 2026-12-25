@@ -64,7 +64,7 @@ Examples include:
 * Android Compose App
 * Enterprise Integration
 
-Project contexts provide architecture, technology, testing, and deployment guidance specific to that type of application.
+Project contexts provide architecture, technology, testing, and deployment guidance specific to that type of application. With MCP, discover contexts using `list_documents(collection="contexts")` and retrieve the selected document using `get_context`.
 
 ### 3. Load the relevant skills
 
@@ -165,13 +165,13 @@ The MCP server provides:
 
 Current features include:
 
-* Eight MCP tools
+* Nine MCP tools, including project context retrieval
 * Markdown-only keyword search
 * Read-only access
 * Path traversal protection
 * Claude Desktop and VS Code configurations
 * Python package with console entry point
-* 13 passing MCP tests
+* Automated MCP regression tests
 
 ### Running the MCP Server
 
@@ -193,7 +193,7 @@ mcp/.venv/bin/naiomi-engineering-skills-mcp
 >
 > When using the packaged MCP server directly, `NAIOMI_SKILLS_ROOT` must point to the root of this repository so the server can locate the Markdown knowledge base.
 >
-> The supplied assistant adapter configurations already configure this automatically.
+> The supplied MCP adapter examples include both the executable and knowledge-base root settings. Replace the path placeholders with the actual absolute paths to your knowledge-base checkout.
 
 See `mcp/README.md` for complete setup instructions.
 

@@ -90,6 +90,12 @@ def get_playbook(path: str) -> dict[str, Any]:
 
 
 @mcp.tool()
+def get_context(path: str) -> dict[str, Any]:
+    """Get project-specific engineering guidance by name or repository-relative path."""
+    return _get("contexts", path)
+
+
+@mcp.tool()
 def list_categories() -> dict[str, Any]:
     """List document collections and skill categories with Markdown counts."""
     try:

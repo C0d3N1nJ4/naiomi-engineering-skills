@@ -1,6 +1,6 @@
 # Naiomi Engineering Skills MCP Server
 
-A read-only Model Context Protocol server that makes this repository's Markdown skills, templates, checklists, playbooks, and Spec Kit guidance available to AI assistants. It uses the official Python MCP SDK and FastMCP.
+A read-only Model Context Protocol server that makes this repository's Markdown skills, templates, checklists, playbooks, project contexts, and Spec Kit guidance available to AI assistants. It uses the official Python MCP SDK and FastMCP.
 
 For the repository-wide usage sequence, see the [end-to-end workflow](../README.md#end-to-end-workflow). Client-ready configurations live in [adapters](../adapters/README.md).
 
@@ -11,6 +11,7 @@ For the repository-wide usage sequence, see the [end-to-end workflow](../README.
 - `get_template` — retrieve one template
 - `get_checklist` — retrieve one checklist
 - `get_playbook` — retrieve one playbook
+- `get_context` — retrieve project-specific engineering guidance
 - `list_categories` — list indexed document categories and skill subcategories
 - `list_documents` — list document metadata, optionally filtered by category
 - `get_spec_guidance` — retrieve or search guidance under `skills/spec-kit`
@@ -69,7 +70,7 @@ python -m unittest discover -s mcp/tests -v
 
 ## Retrieval Strategy
 
-Use `search_skills` when the topic is known but the path is not, then call `get_skill` for full content. Use `list_documents` to browse collections and the typed getters for known templates, checklists, playbooks, and Spec Kit guidance.
+Use `search_skills` when the topic is known but the path is not, then call `get_skill` for full content. Use `list_documents` to browse collections and the typed getters for known templates, checklists, playbooks, and Spec Kit guidance. To load project context, call `list_documents(collection="contexts")`, select a returned path, and pass it to `get_context`, for example `get_context(path="contexts/spring-boot-api.md")`.
 
 Keyword search is the stable baseline. A future semantic or hybrid implementation should preserve these tool contracts and:
 

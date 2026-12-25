@@ -5,7 +5,7 @@ Use these instructions as `.github/copilot-instructions.md` in a consuming repos
 ## Guidance Workflow
 
 1. Inspect the target repository's instructions, code, tests, and current architecture before proposing changes.
-2. Identify the matching document in `contexts/` and prefer that project-specific context over generic guidance. Adapt it to established repository conventions.
+2. Identify the matching document in `contexts/` and prefer that project-specific context over generic guidance. Adapt it to established repository conventions. With MCP, call `list_documents(collection="contexts")` and load the selected path with `get_context`.
 3. Search `skills/` before generating architecture, APIs, implementation plans, security controls, or tests. With MCP, call `search_skills` first and `get_skill` for selected results.
 4. Start specifications, user stories, plans, ADRs, runbooks, and similar artifacts from the closest file in `templates/`. Use `get_template` when MCP is available.
 5. Use relevant `playbooks/` for recurring procedures and `skills/spec-kit/` for specification work.

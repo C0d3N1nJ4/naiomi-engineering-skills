@@ -16,6 +16,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
                 "get_template",
                 "get_checklist",
                 "get_playbook",
+                "get_context",
                 "list_categories",
                 "list_documents",
                 "get_spec_guidance",
