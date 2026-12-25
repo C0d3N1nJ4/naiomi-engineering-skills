@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from naiomi_engineering_skills_mcp.server import (
     get_checklist,
+    get_context,
     get_skill,
     get_spec_guidance,
     list_categories,
@@ -34,6 +35,10 @@ class ServerToolTests(unittest.TestCase):
         )
         (self.root / "checklists" / "review.md").write_text(
             "# Review Checklist\n\n- [ ] Tests pass.\n", encoding="utf-8"
+        )
+        (self.root / "contexts" / "spring-boot-api.md").write_text(
+            "# Spring Boot API\n\n## Purpose\n\nDesign a reliable HTTP API.\n",
+            encoding="utf-8",
         )
         self.environment = patch.dict(
             os.environ, {"NAIOMI_SKILLS_ROOT": str(self.root)}, clear=False
@@ -68,6 +73,34 @@ class ServerToolTests(unittest.TestCase):
         guidance = get_spec_guidance("testing.md")
         self.assertTrue(guidance["ok"])
         self.assertEqual("Testing Guidance", guidance["document"]["title"])
+
+    def test_discovers_and_loads_project_context(self) -> None:
+        documents = list_documents(collection="contexts")
+        self.assertTrue(documents["ok"])
+        self.assertEqual(1, documents["count"])
+        path = documents["documents"][0]["path"]
+        self.assertEqual("contexts/spring-boot-api.md", path)
+
+        for requested_path in (path, "spring-boot-api.md"):
+            with self.subTest(path=requested_path):
+                loaded = get_context(requested_path)
+                self.assertTrue(loaded["ok"])
+                self.assertEqual("Spring Boot API", loaded["document"]["title"])
+                self.assertIn("Design a reliable HTTP API.", loaded["document"]["content"])
+
+    def test_context_rejects_unsafe_and_missing_paths(self) -> None:
+        for path in (
+            "../skills/security/auth.md",
+            "contexts/../skills/security/auth.md",
+            "skills/security/auth.md",
+            "missing.md",
+            "spring-boot-api.json",
+            str(self.root / "contexts" / "spring-boot-api.md"),
+        ):
+            with self.subTest(path=path):
+                result = get_context(path)
+                self.assertFalse(result["ok"])
+                self.assertNotIn(str(self.root), result["error"])
 
     def test_returns_clean_errors(self) -> None:
         traversal = get_skill("../outside.md")

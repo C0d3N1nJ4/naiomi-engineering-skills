@@ -5,7 +5,7 @@ Use this adapter as `CLAUDE.md` at the root of a consuming project. Configure th
 ## How To Use the Knowledge Base
 
 1. Read the target project's instructions and inspect relevant code and tests.
-2. Use `list_documents` to find an applicable profile in `contexts`; prefer project-specific context over generic guidance.
+2. Use `list_documents` to find an applicable profile in `contexts`; load the selected path with `get_context` and prefer project-specific context over generic guidance.
 3. Call `search_skills` before proposing architecture, API, security, implementation, or testing guidance. Load selected documents with `get_skill`.
 4. Use `get_template` when drafting specifications, stories, plans, ADRs, RFCs, runbooks, or postmortems.
 5. Use `get_spec_guidance` for Spec Kit artifacts and retain links between requirements, acceptance criteria, plan decisions, tasks, tests, risks, and completion evidence.

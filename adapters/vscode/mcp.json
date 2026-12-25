@@ -2,10 +2,10 @@
   "servers": {
     "naiomi-engineering-skills": {
       "type": "stdio",
-      "command": "${workspaceFolder}/mcp/.venv/bin/naiomi-engineering-skills-mcp",
+      "command": "/ABSOLUTE/PATH/TO/naiomi-engineering-skills/mcp/.venv/bin/naiomi-engineering-skills-mcp",
       "args": [],
       "env": {
-        "NAIOMI_SKILLS_ROOT": "${workspaceFolder}"
+        "NAIOMI_SKILLS_ROOT": "/ABSOLUTE/PATH/TO/naiomi-engineering-skills"
       }
     }
   }

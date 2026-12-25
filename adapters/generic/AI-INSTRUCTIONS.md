@@ -13,7 +13,7 @@ The Naiomi engineering knowledge base contains:
 - `playbooks/` — repeatable procedures
 - `standards/` — durable repository-wide standards
 
-If the MCP server is connected, use `list_documents`, `search_skills`, `get_skill`, `get_template`, `get_checklist`, `get_playbook`, and `get_spec_guidance`. Otherwise, search and read the corresponding Markdown files directly.
+If the MCP server is connected, use `list_documents`, `search_skills`, `get_skill`, `get_context`, `get_template`, `get_checklist`, `get_playbook`, and `get_spec_guidance`. Otherwise, search and read the corresponding Markdown files directly.
 
 ## Required Workflow
 

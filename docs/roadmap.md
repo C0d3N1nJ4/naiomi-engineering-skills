@@ -49,9 +49,9 @@ Goal: Make context reusable and predictable across AI coding tools.
 Delivered:
 
 - define a consistent project-context structure
-- create eight project contexts spanning application, platform, and integration work
+- create project contexts spanning application, platform, and integration work
 - document precedence, adaptation, security, testing, deployment, and assistant prompts
-- expose context metadata through MCP
+- expose context metadata and full context retrieval through MCP
 
 Success criteria:
 
