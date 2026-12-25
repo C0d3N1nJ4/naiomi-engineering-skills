@@ -317,6 +317,42 @@
       "when_not_to_use": "Do not use it when capabilities require independently scaled technology stacks, strict runtime isolation, or autonomous release cycles that one deployment cannot support."
     },
     {
+      "id": "distributed-systems/caching",
+      "category": "distributed-systems",
+      "path": "skills/distributed-systems/caching.md",
+      "title": "Caching Skill",
+      "description": "Design cache-aside and distributed caching strategies for read-heavy workloads with explicit freshness, TTL, invalidation and cache stampede controls.",
+      "when_to_use": "- Designing Redis or other distributed cache-aside caching.\n- Handling TTL, invalidation, cache stampede and stale data.\n- Reducing dependency latency based on measured access patterns.",
+      "when_not_to_use": "- The workload does not show a measurable benefit.\n- The data requires authoritative fresh reads and no safe stale policy exists."
+    },
+    {
+      "id": "distributed-systems/distributed-transactions",
+      "category": "distributed-systems",
+      "path": "skills/distributed-systems/distributed-transactions.md",
+      "title": "Distributed Transactions Skill",
+      "description": "Evaluate distributed transactions including XA two-phase commit, local transactions and alternative coordination strategies against explicit consistency requirements and failure recovery.",
+      "when_to_use": "- Choosing distributed transactions or XA two-phase commit across compatible resource managers.\n- Reviewing prepared transaction recovery and coordinator failure.\n- Selecting between local transactions, outbox, saga and atomic coordination.",
+      "when_not_to_use": "- All state changes can be handled in one local database transaction.\n- A business workflow can tolerate eventual consistency and use compensation."
+    },
+    {
+      "id": "distributed-systems/saga-pattern",
+      "category": "distributed-systems",
+      "path": "skills/distributed-systems/saga-pattern.md",
+      "title": "Saga Pattern Skill",
+      "description": "Design a saga to coordinate a long-running business process across independently committed local transactions, using explicit state, compensation and recovery.",
+      "when_to_use": "- Designing saga orchestration or choreography with compensating transactions.\n- Handling timeouts, duplicate messages and failed compensation in an order workflow.\n- Identifying reversible operations, pivot and forward recovery.",
+      "when_not_to_use": "- A single local transaction can enforce the invariant.\n- Strict atomicity across resources is non-negotiable and a saga cannot meet it."
+    },
+    {
+      "id": "distributed-systems/transactional-outbox",
+      "category": "distributed-systems",
+      "path": "skills/distributed-systems/transactional-outbox.md",
+      "title": "Transactional Outbox Skill",
+      "description": "Design a transactional outbox to commit business changes and pending events atomically in one local database transaction, then relay events reliably with duplicate-safe consumers.",
+      "when_to_use": "- Designing a transactional outbox relay for database changes and Kafka publication.\n- Handling relay crashes after broker acknowledgement, duplicate event IDs and replay.\n- Choosing polling versus change data capture.",
+      "when_not_to_use": "- All operations are within one database and no external event is required.\n- Atomic cross-resource coordination is explicitly required and supported."
+    },
+    {
       "id": "java/gradle-guidelines",
       "category": "java",
       "path": "skills/java/gradle-guidelines.md",
@@ -693,6 +729,42 @@
       "description": "Help humans and AI assistants build fast, trustworthy Spring Boot test suites with the smallest appropriate application context.",
       "when_to_use": "Use this skill when planning, writing, reviewing, or repairing tests for Spring Boot applications.",
       "when_not_to_use": "Do not force Spring test infrastructure onto plain domain logic or replace required exploratory, performance, or security testing with unit tests."
+    },
+    {
+      "id": "testing/contract-testing",
+      "category": "testing",
+      "path": "skills/testing/contract-testing.md",
+      "title": "Contract Testing Skill",
+      "description": "Use consumer-driven contract testing and provider verification to detect incompatible service interactions before deployment, including Pact workflows and message contracts.",
+      "when_to_use": "- Implementing consumer-driven Pact contract testing and provider verification.\n- Checking HTTP or asynchronous consumer expectations before independent deployments.\n- Managing contract versions and deployment compatibility.",
+      "when_not_to_use": "- Verifying business rules not represented in an interaction contract.\n- Testing real infrastructure, performance or a complete system journey."
+    },
+    {
+      "id": "testing/mutation-testing",
+      "category": "testing",
+      "path": "skills/testing/mutation-testing.md",
+      "title": "Mutation Testing Skill",
+      "description": "Use mutation testing to assess whether assertions detect meaningful code changes. PIT mutation testing is useful for Java business logic and for investigating surviving mutants beyond line coverage.",
+      "when_to_use": "- Investigating surviving PIT mutants in domain rules.\n- Improving assertion effectiveness and measuring targeted mutation score.\n- Selecting regression tests for complex conditional logic.",
+      "when_not_to_use": "- Measuring application performance or validating cross-service integration.\n- Mutating generated code or framework glue with no valuable observable behavior."
+    },
+    {
+      "id": "testing/playwright",
+      "category": "testing",
+      "path": "skills/testing/playwright.md",
+      "title": "Playwright Skill",
+      "description": "Use Playwright browser and API testing to validate critical user journeys and service contracts through observable behavior, with isolated fixtures and diagnostic traces.",
+      "when_to_use": "- Building Playwright browser and API tests with the request fixture and role locators.\n- Diagnosing flaky Playwright tests using trace viewer and auto-waiting.\n- Designing cross-browser critical path coverage.",
+      "when_not_to_use": "- Testing pure business logic or a narrow service boundary more cheaply.\n- Performance benchmarking or exhaustive accessibility certification is the primary objective."
+    },
+    {
+      "id": "testing/testcontainers",
+      "category": "testing",
+      "path": "skills/testing/testcontainers.md",
+      "title": "Testcontainers Skill",
+      "description": "Use Testcontainers to verify real infrastructure boundaries with disposable containers, especially PostgreSQL, Kafka and other dependencies whose behavior mocks cannot reproduce.",
+      "when_to_use": "- Running Testcontainers integration tests against real database or broker versions.\n- Validating migrations, serialization, transaction isolation and infrastructure failures.\n- Designing isolated container lifecycle and CI integration.",
+      "when_not_to_use": "- Pure business rules can be tested without infrastructure.\n- Production load or resilience certification requires a representative environment."
     }
   ]
 }

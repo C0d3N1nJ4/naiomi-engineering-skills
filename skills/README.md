@@ -10,7 +10,7 @@ Skills are focused operating guides for repeatable engineering work. Each skill 
 4. Combine guidance deliberately; local project instructions and explicit user decisions take precedence.
 5. Apply the skill review checklists before completion and cite material skills in the handoff.
 
-With the [MCP server](../mcp/README.md), call `search_skills` before `get_skill`. Without MCP, search these Markdown files directly.
+With the [MCP server](../mcp/README.md), call `recommend_skills` for task-based discovery or `search_skills` for direct lookup before `get_skill`. Without MCP, search these Markdown files directly.
 
 ## Categories
 
@@ -20,11 +20,13 @@ With the [MCP server](../mcp/README.md), call `search_skills` before `get_skill`
 | [AI Engineering](ai-engineering/) | RAG, embeddings, evaluation, guardrails, LLMOps, and AI security |
 | [API Design](api-design/) | REST, GraphQL, gRPC, OpenAPI, errors, versioning, and idempotency |
 | [Architecture](architecture/) | System structure, boundaries, events, domains, and service decomposition |
+| [Distributed Systems](distributed-systems/) | Event publication, compensation, transaction coordination, and caching |
 | [Java](java/) | Modern Java language and Gradle practices |
 | [Security](security/) | Identity, authorization, secrets, privacy, threats, and secure coding |
 | [Software Engineering](software-engineering/) | Code quality, testing, errors, observability, and performance |
 | [Spec Kit](spec-kit/) | Specifications, requirements, criteria, plans, tasks, tests, risks, and done |
 | [Spring Boot](spring-boot/) | Configuration, APIs, persistence, security, testing, and observability |
+| [Testing](testing/) | Testcontainers, Playwright, contract testing, and mutation testing |
 
 The complete file-level catalog is in the [root index](../INDEX.md).
 

@@ -31,6 +31,7 @@ Delivered baseline:
 - create implementation planning template
 - create architecture decision record template
 - create release readiness checklist
+- add dedicated testing and distributed systems skills covering containerized testing, browser/API testing, contracts, mutation testing, outbox, sagas, distributed transactions and caching
 
 Next candidates:
 
@@ -139,7 +140,7 @@ Delivered:
 - expose skills, templates, checklists, playbooks, contexts, curated skill packs, and Spec Kit guidance as tools
 - document client integration patterns
 - rank task-based recommendations using canonical metadata, explicit project-context links and optional role-pack scope
-- benchmark retrieval against a versioned labelled dataset with regression gates and CI scorecards
+- benchmark retrieval against versioned labelled datasets with regression gates and CI scorecards
 
 Next candidates:
 

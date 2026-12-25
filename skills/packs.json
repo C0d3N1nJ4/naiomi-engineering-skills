@@ -18,7 +18,12 @@
         "security/threat-modeling",
         "software-engineering/observability",
         "spec-kit/risk-assessment-guidance",
-        "spec-kit/implementation-plan-guidance"
+        "spec-kit/implementation-plan-guidance",
+        "testing/contract-testing",
+        "distributed-systems/transactional-outbox",
+        "distributed-systems/saga-pattern",
+        "distributed-systems/distributed-transactions",
+        "distributed-systems/caching"
       ]
     },
     {
@@ -41,7 +46,14 @@
         "spring-boot/rest-api-guidelines",
         "spring-boot/security-guidelines",
         "spring-boot/testing-guidelines",
-        "spring-boot/observability-guidelines"
+        "spring-boot/observability-guidelines",
+        "testing/testcontainers",
+        "testing/contract-testing",
+        "testing/mutation-testing",
+        "distributed-systems/transactional-outbox",
+        "distributed-systems/saga-pattern",
+        "distributed-systems/distributed-transactions",
+        "distributed-systems/caching"
       ]
     },
     {
@@ -84,7 +96,11 @@
         "software-engineering/observability",
         "spring-boot/testing-guidelines",
         "api-design/openapi-guidelines",
-        "ai-engineering/evaluation"
+        "ai-engineering/evaluation",
+        "testing/testcontainers",
+        "testing/playwright",
+        "testing/contract-testing",
+        "testing/mutation-testing"
       ]
     },
     {
@@ -102,7 +118,11 @@
         "api-design/idempotency",
         "security/secrets-management",
         "security/zero-trust",
-        "spec-kit/risk-assessment-guidance"
+        "spec-kit/risk-assessment-guidance",
+        "testing/testcontainers",
+        "distributed-systems/transactional-outbox",
+        "distributed-systems/distributed-transactions",
+        "distributed-systems/caching"
       ]
     },
     {

@@ -69,6 +69,10 @@ Build a reproducible OCI image, run as a non-root user, expose health/readiness 
 - [Spring Boot Testing Guidelines](../skills/spring-boot/testing-guidelines.md)
 - [OpenAPI Guidelines](../skills/api-design/openapi-guidelines.md)
 - [Java 21 Guidelines](../skills/java/java-21-guidelines.md)
+- [Testcontainers](../skills/testing/testcontainers.md)
+- [Contract Testing](../skills/testing/contract-testing.md)
+- [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
+- [Caching](../skills/distributed-systems/caching.md)
 
 ## AI Assistant Prompts
 

@@ -33,6 +33,12 @@ Example case:
 }
 ```
 
+The [testing and distributed systems benchmark](datasets/testing-distributed-systems-v1.json) adds eight focused domain scenarios and two unrelated tasks. Both datasets run in CI with separate scorecards. This targeted dataset tests new skill discoverability, not independent holdout performance.
+
+```bash
+python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/testing-distributed-systems-v1.json --json-output dist/evaluations/testing-distributed-systems.json --markdown-output dist/evaluations/testing-distributed-systems.md
+```
+
 Supply a different benchmark using `--dataset path/to/dataset.json`. Use `--json-output` and `--markdown-output` to choose output paths. The evaluator rejects unknown or duplicate labels, duplicate case IDs, out-of-pack labels and invalid thresholds.
 
 ## Metrics

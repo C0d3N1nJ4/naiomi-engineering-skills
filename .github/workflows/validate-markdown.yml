@@ -42,11 +42,16 @@ jobs:
           python scripts/generate_agent_skills.py --pack backend-engineer --check
       - name: Evaluate skill discovery
         run: python scripts/evaluate_skill_discovery.py
+      - name: Evaluate testing and distributed systems discovery
+        run: python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/testing-distributed-systems-v1.json --json-output dist/evaluations/testing-distributed-systems.json --markdown-output dist/evaluations/testing-distributed-systems.md
       - name: Publish skill discovery scorecard
         if: always()
         run: |
           if [ -f dist/evaluations/skill-discovery.md ]; then
             cat dist/evaluations/skill-discovery.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f dist/evaluations/testing-distributed-systems.md ]; then
+            cat dist/evaluations/testing-distributed-systems.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Compile Python
         run: python -m compileall -q scripts mcp/src mcp/tests

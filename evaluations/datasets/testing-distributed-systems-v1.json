@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "dataset_id": "testing-distributed-systems-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "testcontainers",
+      "task": "Use Testcontainers for PostgreSQL integration tests with isolated container lifecycle",
+      "expected_skill_ids": [
+        "testing/testcontainers"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "playwright",
+      "task": "Playwright browser and API testing with request fixture, role locators and traces",
+      "expected_skill_ids": [
+        "testing/playwright"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "contract-testing",
+      "task": "Consumer-driven Pact contract testing and provider verification before deployment",
+      "expected_skill_ids": [
+        "testing/contract-testing"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "mutation-testing",
+      "task": "PIT mutation testing investigate surviving mutants",
+      "expected_skill_ids": [
+        "testing/mutation-testing"
+      ],
+      "pack_id": "quality-engineer"
+    },
+    {
+      "id": "transactional-outbox",
+      "task": "Transactional outbox relay crash after broker acknowledgement and duplicate event IDs",
+      "expected_skill_ids": [
+        "distributed-systems/transactional-outbox"
+      ],
+      "pack_id": "backend-engineer",
+      "context_path": "contexts/kafka-platform.md"
+    },
+    {
+      "id": "saga-pattern",
+      "task": "Design saga orchestrator compensation and pivot for order workflow",
+      "expected_skill_ids": [
+        "distributed-systems/saga-pattern"
+      ],
+      "pack_id": "software-architect"
+    },
+    {
+      "id": "distributed-transactions",
+      "task": "Choose distributed transactions XA two-phase commit with prepared transaction recovery",
+      "expected_skill_ids": [
+        "distributed-systems/distributed-transactions"
+      ],
+      "pack_id": "software-architect"
+    },
+    {
+      "id": "caching",
+      "task": "Cache-aside Redis distributed caching TTL invalidation cache stampede",
+      "expected_skill_ids": [
+        "distributed-systems/caching"
+      ],
+      "pack_id": "backend-engineer"
+    },
+    {
+      "id": "orchids",
+      "task": "Botanical pollen morphology in orchids",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "astronomy",
+      "task": "Stellar spectroscopy of dwarf galaxies",
+      "expected_skill_ids": []
+    }
+  ]
+}

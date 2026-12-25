@@ -109,6 +109,10 @@ Keep application-specific producer and consumer code in the owning application r
 - [Authentication](../skills/security/authentication.md)
 - [Authorization](../skills/security/authorization.md)
 - [PII and GDPR](../skills/security/pii-gdpr.md)
+- [Testcontainers](../skills/testing/testcontainers.md)
+- [Contract Testing](../skills/testing/contract-testing.md)
+- [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
+- [Saga Pattern](../skills/distributed-systems/saga-pattern.md)
 
 ## AI Assistant Prompts
 
