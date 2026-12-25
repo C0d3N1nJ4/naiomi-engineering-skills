@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "packs": [
+    {
+      "id": "software-architect",
+      "title": "Software Architect",
+      "description": "Shape architecture, domain boundaries, integration contracts, technical trade-offs and evidence-based design decisions.",
+      "skill_ids": [
+        "spec-kit/requirements-guidance",
+        "architecture/domain-driven-design",
+        "architecture/modular-monolith",
+        "architecture/microservices",
+        "architecture/hexagonal-architecture",
+        "architecture/clean-architecture",
+        "architecture/api-first-design",
+        "architecture/event-driven-architecture",
+        "architecture/cqrs",
+        "security/threat-modeling",
+        "software-engineering/observability",
+        "spec-kit/risk-assessment-guidance",
+        "spec-kit/implementation-plan-guidance"
+      ]
+    },
+    {
+      "id": "backend-engineer",
+      "title": "Backend Engineer",
+      "description": "Design, implement and validate reliable Java and Spring Boot services, APIs and persistence.",
+      "skill_ids": [
+        "java/java-21-guidelines",
+        "java/java-25-guidelines",
+        "java/gradle-guidelines",
+        "java/virtual-threads",
+        "software-engineering/clean-code",
+        "architecture/hexagonal-architecture",
+        "api-design/rest-api-design",
+        "api-design/idempotency",
+        "api-design/error-response-design",
+        "api-design/api-versioning",
+        "spring-boot/configuration-guidelines",
+        "spring-boot/data-access-guidelines",
+        "spring-boot/rest-api-guidelines",
+        "spring-boot/security-guidelines",
+        "spring-boot/testing-guidelines",
+        "spring-boot/observability-guidelines"
+      ]
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "description": "Design bounded agents, tools, RAG systems, evaluation, context engineering and secure AI applications.",
+      "skill_ids": [
+        "agentic-ai/agent-design",
+        "agentic-ai/tool-calling",
+        "agentic-ai/mcp",
+        "agentic-ai/planning-and-reflection",
+        "agentic-ai/memory",
+        "agentic-ai/multi-agent-systems",
+        "agentic-ai/a2a",
+        "ai-engineering/context-engineering",
+        "ai-engineering/prompt-engineering",
+        "ai-engineering/rag-guidelines",
+        "ai-engineering/embeddings",
+        "ai-engineering/vector-databases",
+        "ai-engineering/evaluation",
+        "ai-engineering/guardrails",
+        "ai-engineering/ai-security",
+        "ai-engineering/llmops",
+        "security/prompt-injection"
+      ]
+    },
+    {
+      "id": "quality-engineer",
+      "title": "Quality Engineer",
+      "description": "Build test strategies, acceptance criteria, risk-based coverage, quality gates and evidence for software and AI systems.",
+      "skill_ids": [
+        "spec-kit/requirements-guidance",
+        "spec-kit/acceptance-criteria-guidance",
+        "spec-kit/testing-strategy-guidance",
+        "spec-kit/definition-of-done",
+        "spec-kit/risk-assessment-guidance",
+        "software-engineering/testing-pyramid",
+        "software-engineering/code-smells",
+        "software-engineering/performance-basics",
+        "software-engineering/observability",
+        "spring-boot/testing-guidelines",
+        "api-design/openapi-guidelines",
+        "ai-engineering/evaluation"
+      ]
+    },
+    {
+      "id": "platform-engineer",
+      "title": "Platform Engineer",
+      "description": "Apply operational engineering guidance for configuration, delivery, observability, performance, integration and platform security.",
+      "skill_ids": [
+        "spring-boot/configuration-guidelines",
+        "java/gradle-guidelines",
+        "software-engineering/logging",
+        "software-engineering/observability",
+        "software-engineering/performance-basics",
+        "spring-boot/observability-guidelines",
+        "architecture/event-driven-architecture",
+        "api-design/idempotency",
+        "security/secrets-management",
+        "security/zero-trust",
+        "spec-kit/risk-assessment-guidance"
+      ]
+    },
+    {
+      "id": "security-engineer",
+      "title": "Security Engineer",
+      "description": "Assess threats and implement secure application, API, identity, data and AI controls.",
+      "skill_ids": [
+        "security/threat-modeling",
+        "security/secure-coding",
+        "security/owasp-top-10",
+        "security/authentication",
+        "security/authorization",
+        "security/oauth2-oidc",
+        "security/jwt-guidelines",
+        "security/secrets-management",
+        "security/pii-gdpr",
+        "security/zero-trust",
+        "api-design/api-security",
+        "spring-boot/security-guidelines",
+        "security/prompt-injection",
+        "ai-engineering/ai-security",
+        "ai-engineering/guardrails"
+      ]
+    }
+  ]
+}

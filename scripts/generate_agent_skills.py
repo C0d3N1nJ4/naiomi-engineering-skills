@@ -16,6 +16,11 @@ if __package__:
 else:
     from generate_skill_registry import FENCE, render_registry, repository_root
 
+# The pack catalog reader is shared with the MCP server and uses only the standard library.
+# Import it directly from the checkout so exporting requires no MCP installation.
+sys.path.insert(0, str(repository_root() / "mcp" / "src"))
+from naiomi_engineering_skills_mcp.packs import load_skill_packs, select_skill_pack
+
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LINK = re.compile(r"(?P<opening>\]\()(?P<target>[^)\s]+)(?P<closing>\))")
 SOURCE_URL = "https://github.com/C0d3N1nJ4/naiomi-engineering-skills/blob/main/"
@@ -91,14 +96,21 @@ def render_skill(entry: dict[str, str], markdown: str) -> str:
     return "\n".join(frontmatter) + "\n" + content + "\n"
 
 
-def build_packages(root: Path) -> dict[Path, str]:
+def build_packages(root: Path, pack_id: str | None = None) -> dict[Path, str]:
     """Build package files in memory; refuse stale registry or colliding names."""
     registry = (root / "skills/registry.json").read_text(encoding="utf-8")
     if registry != render_registry(root):
         raise ValueError("Skill registry is stale; run scripts/generate_skill_registry.py")
     license_text = (root / "LICENSE").read_text(encoding="utf-8")
     files: dict[Path, str] = {}
-    for entry in json.loads(registry)["skills"]:
+    entries = json.loads(registry)["skills"]
+    if pack_id is not None:
+        pack = select_skill_pack(root, pack_id)
+        by_id = {entry["id"]: entry for entry in entries}
+        if not all(skill_id in by_id for skill_id in pack.skill_ids):
+            raise ValueError("Skill pack references a skill missing from the registry.")
+        entries = [by_id[skill_id] for skill_id in pack.skill_ids]
+    for entry in entries:
         name = package_name(entry["id"])
         skill = Path(name) / "SKILL.md"
         if skill in files:
@@ -140,13 +152,24 @@ def check_output(output: Path, files: dict[Path, str], *, check: bool) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=repository_root())
-    parser.add_argument("--output", type=Path, default=Path("dist/agent-skills"))
+    parser.add_argument("--output", type=Path, help="Dedicated export directory.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--pack", help="Export only one curated pack.")
+    selection.add_argument("--list-packs", action="store_true", help="List available curated packs.")
     parser.add_argument("--check", action="store_true", help="Verify existing output without writing.")
     args = parser.parse_args()
     root = args.root.resolve()
-    output = args.output if args.output.is_absolute() else root / args.output
     try:
-        files = build_packages(root)
+        if args.list_packs:
+            if args.check or args.output:
+                parser.error("--list-packs cannot be combined with --check or --output")
+            for pack in load_skill_packs(root).values():
+                print(f"{pack.id}: {pack.title} ({len(pack.skill_ids)} skills) — {pack.description}")
+            return 0
+        files = build_packages(root, args.pack)
+        default_output = Path("dist/agent-skill-packs") / args.pack if args.pack else Path("dist/agent-skills")
+        output = args.output or default_output
+        output = output if output.is_absolute() else root / output
         check_output(output, files, check=args.check)
         if not args.check:
             for relative, content in files.items():

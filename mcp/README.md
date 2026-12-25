@@ -12,11 +12,15 @@ For the repository-wide usage sequence, see the [end-to-end workflow](../README.
 - `get_checklist` — retrieve one checklist
 - `get_playbook` — retrieve one playbook
 - `get_context` — retrieve project-specific engineering guidance
+- `list_skill_packs` — discover curated role packs and skill counts
+- `get_skill_pack` — return ordered skill metadata and paths for a selected pack
 - `list_categories` — list indexed document categories and skill subcategories
 - `list_documents` — list document metadata, optionally filtered by category
 - `get_spec_guidance` — retrieve or search guidance under `skills/spec-kit`
 
-All reads are restricted to configured repository collections. Only `.md` files are indexed, resolved paths must remain inside the requested collection, and errors are returned as safe messages without filesystem internals.
+All reads are restricted to configured repository collections. Only `.md` files are indexed; pack metadata is read from the validated `skills/packs.json` catalog. Resolved paths must remain inside the requested collection, and errors are returned as safe messages without filesystem internals.
+
+To use a role pack, call `list_skill_packs`, then `get_skill_pack(pack_id="backend-engineer")`. Load only the relevant returned paths with `get_skill`; a pack does not automatically load all member content or override local project instructions.
 
 ## Install and run
 

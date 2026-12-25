@@ -91,6 +91,37 @@ class AgentSkillsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             build_packages(self.root)
 
+    def test_curated_pack_exports_only_ordered_members(self) -> None:
+        (self.root / "skills/backend/second.md").write_text(SKILL, encoding="utf-8")
+        self.registry.write_text(render_registry(self.root), encoding="utf-8")
+        (self.root / "skills/packs.json").write_text(json.dumps({
+            "schema_version": 1, "packs": [{
+                "id": "backend-engineer", "title": "Backend", "description": "Build services.",
+                "skill_ids": ["backend/second"],
+            }],
+        }), encoding="utf-8")
+        self.assertEqual({
+            Path("naiomi-backend-second/SKILL.md"), Path("naiomi-backend-second/LICENSE")
+        }, set(build_packages(self.root, "backend-engineer")))
+        self.assertEqual(4, len(build_packages(self.root)))
+        with self.assertRaises(ValueError):
+            build_packages(self.root, "missing")
+
+    def test_repository_role_packs_export_exact_members(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        from scripts.generate_agent_skills import load_skill_packs
+        packs = load_skill_packs(root)
+        self.assertEqual({
+            "software-architect", "backend-engineer", "ai-engineer",
+            "quality-engineer", "platform-engineer", "security-engineer",
+        }, set(packs))
+        for pack in packs.values():
+            with self.subTest(pack=pack.id):
+                files = build_packages(root, pack.id)
+                self.assertEqual({package_name(skill_id) for skill_id in pack.skill_ids},
+                                 {path.parent.name for path in files})
+                self.assertEqual(2 * len(pack.skill_ids), len(files))
+
     def test_stale_registry_is_rejected(self) -> None:
         self.source.write_text(SKILL.replace("Design reliable", "Build robust"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "stale"):

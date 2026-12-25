@@ -37,5 +37,8 @@ jobs:
         run: |
           python scripts/generate_agent_skills.py
           python scripts/generate_agent_skills.py --check
+          python scripts/generate_agent_skills.py --list-packs
+          python scripts/generate_agent_skills.py --pack backend-engineer
+          python scripts/generate_agent_skills.py --pack backend-engineer --check
       - name: Compile Python
         run: python -m compileall -q scripts mcp/src mcp/tests

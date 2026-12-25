@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import unittest
@@ -9,6 +10,8 @@ from unittest.mock import patch
 from naiomi_engineering_skills_mcp.server import (
     get_checklist,
     get_context,
+    get_skill_pack,
+    list_skill_packs,
     get_skill,
     get_spec_guidance,
     list_categories,
@@ -40,6 +43,15 @@ class ServerToolTests(unittest.TestCase):
             "# Spring Boot API\n\n## Purpose\n\nDesign a reliable HTTP API.\n",
             encoding="utf-8",
         )
+        (self.root / "skills" / "packs.json").write_text(json.dumps({
+            "schema_version": 1,
+            "packs": [{
+                "id": "security-engineer",
+                "title": "Security Engineer",
+                "description": "Review security.",
+                "skill_ids": ["security/auth", "spec-kit/testing"],
+            }],
+        }), encoding="utf-8")
         self.environment = patch.dict(
             os.environ, {"NAIOMI_SKILLS_ROOT": str(self.root)}, clear=False
         )
@@ -101,6 +113,17 @@ class ServerToolTests(unittest.TestCase):
                 result = get_context(path)
                 self.assertFalse(result["ok"])
                 self.assertNotIn(str(self.root), result["error"])
+
+    def test_skill_pack_discovery_and_retrieval(self) -> None:
+        result = list_skill_packs()
+        self.assertTrue(result["ok"])
+        self.assertEqual(1, result["count"])
+        self.assertEqual(2, result["packs"][0]["skill_count"])
+        pack = get_skill_pack("security-engineer")["pack"]
+        self.assertEqual(["security/auth", "spec-kit/testing"], [s["id"] for s in pack["skills"]])
+        self.assertTrue(get_skill(pack["skills"][0]["path"])["ok"])
+        self.assertNotIn("content", pack["skills"][0])
+        self.assertFalse(get_skill_pack("../security")["ok"])
 
     def test_returns_clean_errors(self) -> None:
         traversal = get_skill("../outside.md")
