@@ -353,6 +353,42 @@
       "when_not_to_use": "- All operations are within one database and no external event is required.\n- Atomic cross-resource coordination is explicitly required and supported."
     },
     {
+      "id": "frontend-engineering/frontend-architecture",
+      "category": "frontend-engineering",
+      "path": "skills/frontend-engineering/frontend-architecture.md",
+      "title": "Frontend Architecture Skill",
+      "description": "Design frontend architecture around feature boundaries, reusable components, state ownership, API integration, rendering strategy and measured web performance.",
+      "when_to_use": "- Planning a frontend application structure and feature modules.\n- Choosing SSR, static rendering or client rendering based on user and deployment constraints.\n- Reviewing design-system boundaries, state ownership and frontend performance.",
+      "when_not_to_use": "- A pure server-side service has no web interface.\n- A narrow framework-specific syntax question needs only the matching framework guide."
+    },
+    {
+      "id": "frontend-engineering/react",
+      "category": "frontend-engineering",
+      "path": "skills/frontend-engineering/react.md",
+      "title": "React Skill",
+      "description": "Design React components and hooks with explicit state ownership, pure rendering, effects for external synchronization and predictable component composition.",
+      "when_to_use": "- Building React components, hooks, state and effect logic.\n- Reviewing unnecessary effects, stale closures and list keys.\n- Designing React data loading within the repository-supported framework.",
+      "when_not_to_use": "- A project uses SvelteKit or another framework and no React integration is needed.\n- The request concerns backend APIs without a UI component."
+    },
+    {
+      "id": "frontend-engineering/sveltekit",
+      "category": "frontend-engineering",
+      "path": "skills/frontend-engineering/sveltekit.md",
+      "title": "SvelteKit Skill",
+      "description": "Build SvelteKit applications using file-based routing, server and universal load functions, server-only boundaries, form actions and deployment adapters.",
+      "when_to_use": "- Implementing SvelteKit routes, server load functions or form actions.\n- Reviewing SvelteKit SSR, hydration and client/server data boundaries.\n- Deploying SvelteKit with the appropriate adapter and environment configuration.",
+      "when_not_to_use": "- A plain Svelte component library without SvelteKit routing is the task.\n- A repository uses another frontend framework and does not need migration."
+    },
+    {
+      "id": "frontend-engineering/web-accessibility",
+      "category": "frontend-engineering",
+      "path": "skills/frontend-engineering/web-accessibility.md",
+      "title": "Web Accessibility Skill",
+      "description": "Design and evaluate web accessibility against applicable WCAG criteria, emphasizing semantic HTML, keyboard navigation, visible focus, accessible names and assistive-technology testing.",
+      "when_to_use": "- Reviewing WCAG accessibility, keyboard focus, forms and accessible names.\n- Building accessible dialogs, navigation, controls and status messages.\n- Planning automated and manual accessibility regression checks.",
+      "when_not_to_use": "- A native mobile platform requires platform-specific accessibility APIs as the primary guide.\n- The task asks for legal certification; technical checks alone do not establish compliance."
+    },
+    {
       "id": "java/gradle-guidelines",
       "category": "java",
       "path": "skills/java/gradle-guidelines.md",
@@ -486,6 +522,42 @@
       "description": "Design Terraform infrastructure as code with reusable modules, protected remote state, locking, reviewed plans and controlled applies.",
       "when_to_use": "- Creating Terraform modules, provider configuration or infrastructure plans.\n- Managing Terraform state, imports, drift, replacement and environment boundaries.\n- Reviewing infrastructure changes before deployment.",
       "when_not_to_use": "- Managing application source or runtime service configuration only.\n- An existing supported infrastructure controller owns the same resources."
+    },
+    {
+      "id": "programming-languages/javascript",
+      "category": "programming-languages",
+      "path": "skills/programming-languages/javascript.md",
+      "title": "JavaScript Skill",
+      "description": "Write modern JavaScript with predictable ECMAScript modules, Promise handling, event-loop awareness and safe browser or Node.js API use.",
+      "when_to_use": "- Implementing JavaScript ES modules, async functions and Promise workflows.\n- Diagnosing stale requests, unhandled rejections and asynchronous ordering problems.\n- Reviewing runtime behavior or browser/Node compatibility in JavaScript.",
+      "when_not_to_use": "- Static type modelling dominates the task; TypeScript may be a better fit.\n- A framework-specific rendering lifecycle is the main concern."
+    },
+    {
+      "id": "programming-languages/kotlin",
+      "category": "programming-languages",
+      "path": "skills/programming-languages/kotlin.md",
+      "title": "Kotlin Skill",
+      "description": "Write maintainable Kotlin applications using null safety, idiomatic domain types, structured coroutine concurrency and clear Java interoperability boundaries.",
+      "when_to_use": "- Implementing Kotlin domain models, service classes or Android code.\n- Reviewing null safety, coroutine cancellation and Flow usage.\n- Integrating Kotlin and Java APIs in a JVM project.",
+      "when_not_to_use": "- A repository explicitly uses Java or a different language and does not require migration.\n- The task concerns Compose rendering behavior rather than Kotlin semantics."
+    },
+    {
+      "id": "programming-languages/python",
+      "category": "programming-languages",
+      "path": "skills/programming-languages/python.md",
+      "title": "Python Skill",
+      "description": "Develop maintainable Python services, libraries and AI tooling with explicit packaging, type annotations, resource management and deliberate synchronous or asyncio execution.",
+      "when_to_use": "- Implementing Python packages, services, scripts and reusable library APIs.\n- Reviewing Python typing, virtual environments, dependency packaging and asyncio task lifecycle.\n- Building testable Python adapters around external systems.",
+      "when_not_to_use": "- A short throwaway script has no durable packaging or service requirements.\n- A repository requires a different supported language."
+    },
+    {
+      "id": "programming-languages/typescript",
+      "category": "programming-languages",
+      "path": "skills/programming-languages/typescript.md",
+      "title": "TypeScript Skill",
+      "description": "Use strict TypeScript to model domain and API boundaries with discriminated unions, narrowing, generics and explicit runtime validation of untrusted data.",
+      "when_to_use": "- Writing TypeScript interfaces, data models and typed modules.\n- Reviewing strict compiler options, discriminated unions and unsafe casts.\n- Defining reusable frontend or Node.js APIs with type-safe boundaries.",
+      "when_not_to_use": "- Working in a plain JavaScript repository without a migration requirement.\n- Runtime validation alone is the task; static types are not a substitute."
     },
     {
       "id": "security/authentication",

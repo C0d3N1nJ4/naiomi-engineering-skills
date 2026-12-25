@@ -65,6 +65,7 @@ Produce signed Android App Bundles through CI, separate build variants and confi
 ## Useful Skills To Consult
 
 - [Clean Architecture](../skills/architecture/clean-architecture.md)
+- [Kotlin](../skills/programming-languages/kotlin.md)
 - [Java Records](../skills/java/records.md)
 - [Secure Coding](../skills/security/secure-coding.md)
 - [PII and GDPR](../skills/security/pii-gdpr.md)

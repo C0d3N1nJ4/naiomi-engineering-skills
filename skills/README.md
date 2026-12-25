@@ -21,8 +21,10 @@ With the [MCP server](../mcp/README.md), call `recommend_skills` for task-based 
 | [API Design](api-design/) | REST, GraphQL, gRPC, OpenAPI, errors, versioning, and idempotency |
 | [Architecture](architecture/) | System structure, boundaries, events, domains, and service decomposition |
 | [Distributed Systems](distributed-systems/) | Event publication, compensation, transaction coordination, and caching |
+| [Frontend Engineering](frontend-engineering/) | SvelteKit, React, web accessibility, and frontend architecture |
 | [Java](java/) | Modern Java language and Gradle practices |
 | [Platform Engineering](platform-engineering/) | Containers, Kubernetes, infrastructure as code, CI/CD, GitOps, cloud, telemetry, and reliability |
+| [Programming Languages](programming-languages/) | Kotlin, Python, TypeScript, and JavaScript language practices |
 | [Security](security/) | Identity, authorization, secrets, privacy, threats, and secure coding |
 | [Software Engineering](software-engineering/) | Code quality, testing, errors, observability, and performance |
 | [Spec Kit](spec-kit/) | Specifications, requirements, criteria, plans, tasks, tests, risks, and done |

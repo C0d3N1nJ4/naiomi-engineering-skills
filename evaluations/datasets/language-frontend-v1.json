@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "dataset_id": "language-frontend-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "kotlin",
+      "task": "Review Kotlin null safety sealed classes and structured coroutine cancellation",
+      "expected_skill_ids": [
+        "programming-languages/kotlin"
+      ],
+      "pack_id": "backend-engineer"
+    },
+    {
+      "id": "python",
+      "task": "Design Python package pyproject typing runtime validation asyncio task lifecycle",
+      "expected_skill_ids": [
+        "programming-languages/python"
+      ],
+      "pack_id": "backend-engineer"
+    },
+    {
+      "id": "typescript",
+      "task": "Use strict TypeScript narrowing discriminated unions and unknown runtime data",
+      "expected_skill_ids": [
+        "programming-languages/typescript"
+      ],
+      "pack_id": "frontend-engineer"
+    },
+    {
+      "id": "javascript",
+      "task": "Implement JavaScript Promise cancellation AbortController and ES module boundaries",
+      "expected_skill_ids": [
+        "programming-languages/javascript"
+      ],
+      "pack_id": "frontend-engineer"
+    },
+    {
+      "id": "sveltekit",
+      "task": "Implement SvelteKit server load form actions SSR and adapter selection",
+      "expected_skill_ids": [
+        "frontend-engineering/sveltekit"
+      ],
+      "pack_id": "frontend-engineer",
+      "context_path": "contexts/web-application.md"
+    },
+    {
+      "id": "react",
+      "task": "Review React hooks effects dependencies state ownership and stable keys",
+      "expected_skill_ids": [
+        "frontend-engineering/react"
+      ],
+      "pack_id": "frontend-engineer"
+    },
+    {
+      "id": "web-accessibility",
+      "task": "Review WCAG web accessibility keyboard navigation visible focus and accessible names",
+      "expected_skill_ids": [
+        "frontend-engineering/web-accessibility"
+      ],
+      "pack_id": "frontend-engineer"
+    },
+    {
+      "id": "frontend-architecture",
+      "task": "Design frontend architecture feature modules state ownership rendering strategy and API boundaries",
+      "expected_skill_ids": [
+        "frontend-engineering/frontend-architecture"
+      ],
+      "pack_id": "frontend-engineer",
+      "context_path": "contexts/web-application.md"
+    },
+    {
+      "id": "mineralogy",
+      "task": "Quartz crystal lattice mineral specimens",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "botanical",
+      "task": "Orchid flower pigmentation and pollen morphology",
+      "expected_skill_ids": []
+    }
+  ]
+}
