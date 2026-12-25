@@ -238,6 +238,8 @@ The registry uses schema version 1. Each entry contains:
 
 Keep IDs stable; renaming or moving a skill changes its ID and requires a migration note for consumers. Metadata must remain meaningful and concise. Regenerate with `python scripts/generate_skill_registry.py` and commit the output; CI rejects stale registries. A schema version identifies the registry format, not a version of individual skills. Do not invent owners, review dates, or compatibility claims.
 
+Native Agent Skills packages are derived with `python scripts/generate_agent_skills.py`. Package names use the `naiomi-` prefix and the skill ID with slashes replaced by hyphens; names are checked for collisions and format limits. Exported instructions retain the source Markdown and usage boundaries. Do not edit generated packages; change the canonical skill instead.
+
 ## Quality Bar
 
 A skill is ready to publish when:
