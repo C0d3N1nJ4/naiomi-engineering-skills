@@ -26,6 +26,22 @@ Example documents:
 - `skills/refactoring-skill.md`
 - `skills/test-planning-skill.md`
 
+## `evaluations/`
+
+Purpose: Store versioned evaluation scenarios and guidance for measuring skill discovery quality.
+
+What belongs here:
+
+- labelled input requirements and expected canonical skill IDs
+- evaluation thresholds, metrics definitions, and benchmark usage guidance
+
+What does not belong here:
+
+- private project requirements or credentials
+- generated reports or temporary results (write to `dist/evaluations/`)
+
+Example: [Skill discovery benchmark](../evaluations/datasets/skill-discovery-v1.json).
+
 ## `templates/`
 
 Purpose: Store reusable starter artifacts that humans or assistants can copy and complete.

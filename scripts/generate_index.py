@@ -21,6 +21,7 @@ DEFAULT_SECTIONS = (
     "standards",
     "workflows",
     "docs",
+    "evaluations",
 )
 
 

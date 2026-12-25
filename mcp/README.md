@@ -38,7 +38,7 @@ recommend_skills(
 
 All optional parameters may be omitted. A pack restricts candidates to its members; omit it to discover skills across the whole knowledge base. The engine ranks normalized task words using weighted titles, purposes, usage and implementation guidance, with rare terms weighted more strongly. A project context's explicit skill links can boost already relevant matches by 15%; they never add unrelated recommendations. Scores are deterministic ranking signals rather than probabilities. Results include matched terms per field, usage boundaries, and source paths; load the relevant documents with `get_skill`.
 
-The baseline is entirely local and does not interpret negation or infer semantic intent like an LLM. Review usage boundaries before applying recommendations, and broaden or rephrase the task if relevant guidance is missing. External embeddings and systematic quality evaluations are future extensions.
+The baseline is entirely local and does not interpret negation or infer semantic intent like an LLM. Review usage boundaries before applying recommendations, and broaden or rephrase the task if relevant guidance is missing. External embeddings and live-model quality evaluations are future extensions. The [offline retrieval benchmark](../evaluations/README.md) evaluates the same recommendation service and publishes relevance metrics in CI.
 
 ## Install and run
 
