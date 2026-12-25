@@ -56,7 +56,7 @@ The exporter preserves the full skill instructions. Links to other repository do
 Every adapter instructs assistants to:
 
 - prefer [project-specific context](../contexts/README.md) over generic guidance
-- search [skills](../skills/README.md) before architecture and substantial design
+- use task-based recommendations or search [skills](../skills/README.md) before architecture and substantial design; review usage boundaries before loading selected skills
 - use [templates](../templates/README.md) for structured artifacts
 - apply [checklists](../checklists/README.md) before completion claims
 - cite material guidance when possible

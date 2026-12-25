@@ -12,6 +12,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             {
                 "search_skills",
+                "recommend_skills",
                 "get_skill",
                 "get_template",
                 "get_checklist",
