@@ -199,13 +199,19 @@ The MCP server provides:
 
 Current features include:
 
-* Eleven MCP tools, including project context and skill pack retrieval
+* Twelve MCP tools, including project context, curated packs and task-based skill recommendations
 * Markdown-only keyword search
 * Read-only access
 * Path traversal protection
 * Claude Desktop and VS Code configurations
 * Python package with console entry point
 * Automated MCP regression tests
+
+### Discover relevant skills
+
+Use `recommend_skills` for a requirement rather than manually choosing a list of skills. For example, recommend skills for implementing idempotent payments in a Spring Boot API. Optionally select the project context and a role pack. The response includes ranked source paths, matched task terms, usage boundaries and any context boost.
+
+The recommendation engine runs locally without a model provider. See the [MCP guide](mcp/README.md#task-based-recommendations) for invocation and limitations.
 
 ### Running the MCP Server
 

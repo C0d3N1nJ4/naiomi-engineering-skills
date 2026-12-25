@@ -17,6 +17,7 @@ from naiomi_engineering_skills_mcp.server import (
     list_categories,
     list_documents,
     search_skills,
+    recommend_skills,
 )
 
 
@@ -40,7 +41,8 @@ class ServerToolTests(unittest.TestCase):
             "# Review Checklist\n\n- [ ] Tests pass.\n", encoding="utf-8"
         )
         (self.root / "contexts" / "spring-boot-api.md").write_text(
-            "# Spring Boot API\n\n## Purpose\n\nDesign a reliable HTTP API.\n",
+            "# Spring Boot API\n\n## Purpose\n\nDesign a reliable HTTP API.\n\n"
+            "## Useful Skills To Consult\n\n- [Authentication](../skills/security/auth.md)\n",
             encoding="utf-8",
         )
         (self.root / "skills" / "packs.json").write_text(json.dumps({
@@ -124,6 +126,32 @@ class ServerToolTests(unittest.TestCase):
         self.assertTrue(get_skill(pack["skills"][0]["path"])["ok"])
         self.assertNotIn("content", pack["skills"][0])
         self.assertFalse(get_skill_pack("../security")["ok"])
+
+    def test_recommendation_tool_uses_scope_and_context(self) -> None:
+        result = recommend_skills(
+            "Authenticate callers", context_path="contexts/spring-boot-api.md",
+            pack_id="security-engineer", limit=1,
+        )
+        self.assertTrue(result["ok"])
+        self.assertEqual("metadata-weighted-keyword-v1", result["strategy"])
+        self.assertEqual(1, result["count"])
+        recommendation = result["results"][0]
+        self.assertEqual("skills/security/auth.md", recommendation["path"])
+        self.assertTrue(recommendation["context_linked"])
+        self.assertNotIn("content", recommendation)
+        self.assertTrue(get_skill(recommendation["path"])["ok"])
+
+    def test_recommendation_tool_rejects_invalid_inputs(self) -> None:
+        for arguments in (
+            {"task": ""},
+            {"task": "authentication", "limit": 0},
+            {"task": "authentication", "context_path": "../skills/security/auth.md"},
+            {"task": "authentication", "context_path": "missing.md"},
+            {"task": "authentication", "pack_id": "missing"},
+        ):
+            with self.subTest(arguments=arguments):
+                self.assertFalse(recommend_skills(**arguments)["ok"])
+        self.assertEqual([], recommend_skills("asteroid mineralogy")["results"])
 
     def test_returns_clean_errors(self) -> None:
         traversal = get_skill("../outside.md")

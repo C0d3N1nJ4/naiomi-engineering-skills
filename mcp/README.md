@@ -7,6 +7,7 @@ For the repository-wide usage sequence, see the [end-to-end workflow](../README.
 ## Tools
 
 - `search_skills` — keyword-search skill documents
+- `recommend_skills` — rank skills for an engineering requirement with optional project context and role-pack scope
 - `get_skill` — retrieve one skill by its repository-relative path
 - `get_template` — retrieve one template
 - `get_checklist` — retrieve one checklist
@@ -21,6 +22,23 @@ For the repository-wide usage sequence, see the [end-to-end workflow](../README.
 All reads are restricted to configured repository collections. Only `.md` files are indexed; pack metadata is read from the validated `skills/packs.json` catalog. Resolved paths must remain inside the requested collection, and errors are returned as safe messages without filesystem internals.
 
 To use a role pack, call `list_skill_packs`, then `get_skill_pack(pack_id="backend-engineer")`. Load only the relevant returned paths with `get_skill`; a pack does not automatically load all member content or override local project instructions.
+
+### Task-based recommendations
+
+For example, invoke:
+
+```text
+recommend_skills(
+  task="Implement idempotent REST payment requests",
+  context_path="contexts/spring-boot-api.md",
+  pack_id="backend-engineer",
+  limit=5
+)
+```
+
+All optional parameters may be omitted. A pack restricts candidates to its members; omit it to discover skills across the whole knowledge base. The engine ranks normalized task words using weighted titles, purposes, usage and implementation guidance, with rare terms weighted more strongly. A project context's explicit skill links can boost already relevant matches by 15%; they never add unrelated recommendations. Scores are deterministic ranking signals rather than probabilities. Results include matched terms per field, usage boundaries, and source paths; load the relevant documents with `get_skill`.
+
+The baseline is entirely local and does not interpret negation or infer semantic intent like an LLM. Review usage boundaries before applying recommendations, and broaden or rephrase the task if relevant guidance is missing. External embeddings and systematic quality evaluations are future extensions.
 
 ## Install and run
 

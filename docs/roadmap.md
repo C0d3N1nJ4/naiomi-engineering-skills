@@ -138,9 +138,11 @@ Delivered:
 - implement a read-only Python FastMCP server
 - expose skills, templates, checklists, playbooks, contexts, curated skill packs, and Spec Kit guidance as tools
 - document client integration patterns
+- rank task-based recommendations using canonical metadata, explicit project-context links and optional role-pack scope
 
 Next candidates:
 
+- benchmark recommendation relevance against a versioned evaluation dataset
 - add evaluated semantic or hybrid search with deterministic keyword fallback
 - add release and compatibility testing across supported MCP clients
 
