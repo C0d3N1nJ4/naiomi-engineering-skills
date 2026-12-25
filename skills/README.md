@@ -20,6 +20,7 @@ With the [MCP server](../mcp/README.md), call `recommend_skills` for task-based 
 | [AI Engineering](ai-engineering/) | RAG, embeddings, evaluation, guardrails, LLMOps, and AI security |
 | [API Design](api-design/) | REST, GraphQL, gRPC, OpenAPI, errors, versioning, and idempotency |
 | [Architecture](architecture/) | System structure, boundaries, events, domains, and service decomposition |
+| [Data Engineering](data-engineering/) | Databases, SQL, migrations, Redis, Kafka, data modelling, pipelines, and quality |
 | [Distributed Systems](distributed-systems/) | Event publication, compensation, transaction coordination, and caching |
 | [Frontend Engineering](frontend-engineering/) | SvelteKit, React, web accessibility, and frontend architecture |
 | [Java](java/) | Modern Java language and Gradle practices |

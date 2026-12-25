@@ -73,6 +73,9 @@ Build a reproducible OCI image, run as a non-root user, expose health/readiness 
 - [Contract Testing](../skills/testing/contract-testing.md)
 - [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
 - [Caching](../skills/distributed-systems/caching.md)
+- [PostgreSQL](../skills/data-engineering/postgresql.md)
+- [Database Migrations](../skills/data-engineering/database-migrations.md)
+- [SQL Optimization](../skills/data-engineering/sql-optimization.md)
 
 ## AI Assistant Prompts
 

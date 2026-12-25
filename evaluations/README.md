@@ -53,6 +53,12 @@ The [language and frontend benchmark](datasets/language-frontend-v1.json) covers
 python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/language-frontend-v1.json --json-output dist/evaluations/language-frontend.json --markdown-output dist/evaluations/language-frontend.md
 ```
 
+The [data engineering benchmark](datasets/data-engineering-v1.json) covers eight data skills and two unrelated tasks. It is a targeted discovery benchmark, not an independent holdout.
+
+```bash
+python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/data-engineering-v1.json --json-output dist/evaluations/data-engineering.json --markdown-output dist/evaluations/data-engineering.md
+```
+
 Supply a different benchmark using `--dataset path/to/dataset.json`. Use `--json-output` and `--markdown-output` to choose output paths. The evaluator rejects unknown or duplicate labels, duplicate case IDs, out-of-pack labels and invalid thresholds.
 
 ## Metrics

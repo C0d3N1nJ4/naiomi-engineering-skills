@@ -317,6 +317,78 @@
       "when_not_to_use": "Do not use it when capabilities require independently scaled technology stacks, strict runtime isolation, or autonomous release cycles that one deployment cannot support."
     },
     {
+      "id": "data-engineering/apache-kafka",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/apache-kafka.md",
+      "title": "Apache Kafka Skill",
+      "description": "Implement Apache Kafka producers and consumers with partition keys, consumer groups, offset commits, schema compatibility and verified delivery semantics.",
+      "when_to_use": "- Implementing Apache Kafka producer or consumer processing.\n- Designing partition keys, consumer groups, offset commits and rebalances.\n- Reviewing broker acknowledgement, schema evolution or Kafka transaction semantics.",
+      "when_not_to_use": "- A point-to-point task queue is sufficient and Kafka is not required.\n- Designing database-to-broker consistency; use Transactional Outbox."
+    },
+    {
+      "id": "data-engineering/data-modelling",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/data-modelling.md",
+      "title": "Data Modelling Skill",
+      "description": "Model relational and analytical data with explicit grain, keys, relationships, invariants, business semantics and dimensional design where appropriate.",
+      "when_to_use": "- Designing entity relationships, relational schemas or dimensional models.\n- Defining fact-table grain, dimensions, cardinality and historical changes.\n- Reviewing ownership, identifiers and normalization versus denormalization.",
+      "when_not_to_use": "- Optimizing a specific existing SQL query without a modelling change.\n- Choosing a storage engine without clear data requirements."
+    },
+    {
+      "id": "data-engineering/data-pipelines",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/data-pipelines.md",
+      "title": "Data Pipelines Skill",
+      "description": "Design batch and streaming data pipelines with ingestion boundaries, checkpointing, idempotent sinks, windows, data lineage and reproducible backfills.",
+      "when_to_use": "- Implementing ETL or ELT ingestion, transformation and publication.\n- Designing batch checkpoints or streaming event-time windows and watermarks.\n- Planning replay, backfill, late data and pipeline orchestration.",
+      "when_not_to_use": "- A simple synchronous transactional request does not need a data pipeline.\n- A narrow data assertion or quality rule is the primary task; use Data Quality."
+    },
+    {
+      "id": "data-engineering/data-quality",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/data-quality.md",
+      "title": "Data Quality Skill",
+      "description": "Implement data quality controls for completeness, uniqueness, validity, consistency, freshness and reconciliation, with explicit ownership and actionable failure policy.",
+      "when_to_use": "- Defining dataset quality assertions and acceptance thresholds.\n- Implementing uniqueness, null, referential integrity and freshness checks.\n- Reconciling pipeline outputs against source counts and business totals.",
+      "when_not_to_use": "- Testing UI interaction or isolated application logic rather than datasets.\n- A dataset has no agreed grain or semantics; first clarify its data model."
+    },
+    {
+      "id": "data-engineering/database-migrations",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/database-migrations.md",
+      "title": "Database Migrations Skill",
+      "description": "Plan repeatable database schema and data migrations using versioned Flyway or Liquibase changes, expand-contract compatibility, controlled backfills and recovery.",
+      "when_to_use": "- Writing versioned database migrations using Flyway or Liquibase.\n- Planning a backward-compatible expand-contract rollout and data backfill.\n- Reviewing migration locks, checksums, rollback and schema compatibility.",
+      "when_not_to_use": "- A change affects only disposable isolated test fixtures.\n- A query performance issue requires no schema migration."
+    },
+    {
+      "id": "data-engineering/postgresql",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/postgresql.md",
+      "title": "PostgreSQL Skill",
+      "description": "Design and operate PostgreSQL persistence with explicit constraints, MVCC transaction isolation, connection management, backup and recovery.",
+      "when_to_use": "- Implementing PostgreSQL database persistence, isolation or concurrency controls.\n- Reviewing PostgreSQL connection pools, locks, autovacuum and recovery readiness.\n- Selecting data types, integrity constraints and database roles.",
+      "when_not_to_use": "- The main task is query plan tuning; use SQL Optimization.\n- Managing cross-resource transactions; use Distributed Transactions.\n- A repository must use another database engine."
+    },
+    {
+      "id": "data-engineering/redis",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/redis.md",
+      "title": "Redis Skill",
+      "description": "Use Redis data structures with deliberate key design, expiry, memory eviction, atomic operations, persistence and failover semantics.",
+      "when_to_use": "- Selecting Redis strings, hashes, sets, sorted sets or streams.\n- Configuring Redis maxmemory eviction, RDB/AOF persistence or replication.\n- Reviewing Redis atomic command boundaries, key namespaces and outage behavior.",
+      "when_not_to_use": "- Designing cache freshness independent of implementation; use Caching.\n- A relational database is required for authoritative transactional invariants."
+    },
+    {
+      "id": "data-engineering/sql-optimization",
+      "category": "data-engineering",
+      "path": "skills/data-engineering/sql-optimization.md",
+      "title": "SQL Optimization Skill",
+      "description": "Optimize SQL query execution using representative workloads, execution plans, estimated versus actual cardinality, indexing strategy and measured latency.",
+      "when_to_use": "- Diagnosing a slow SQL query using EXPLAIN or EXPLAIN ANALYZE.\n- Choosing composite or partial indexes and evaluating join or pagination costs.\n- Investigating cardinality estimates, scans, sorts and query latency.",
+      "when_not_to_use": "- Designing a database schema from business requirements without a measured performance issue.\n- Tuning application CPU or network without database evidence."
+    },
+    {
       "id": "distributed-systems/caching",
       "category": "distributed-systems",
       "path": "skills/distributed-systems/caching.md",

@@ -80,6 +80,8 @@ Version contracts and mappings, deploy backward-compatible consumers before prod
 - [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
 - [Saga Pattern](../skills/distributed-systems/saga-pattern.md)
 - [Distributed Transactions](../skills/distributed-systems/distributed-transactions.md)
+- [Data Modelling](../skills/data-engineering/data-modelling.md)
+- [Data Quality](../skills/data-engineering/data-quality.md)
 
 ## AI Assistant Prompts
 
