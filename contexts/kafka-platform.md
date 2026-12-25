@@ -113,6 +113,9 @@ Keep application-specific producer and consumer code in the owning application r
 - [Contract Testing](../skills/testing/contract-testing.md)
 - [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
 - [Saga Pattern](../skills/distributed-systems/saga-pattern.md)
+- [Apache Kafka](../skills/data-engineering/apache-kafka.md)
+- [Data Pipelines](../skills/data-engineering/data-pipelines.md)
+- [Data Quality](../skills/data-engineering/data-quality.md)
 
 ## AI Assistant Prompts
 

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "dataset_id": "data-engineering-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "postgresql",
+      "task": "Review PostgreSQL transaction isolation MVCC connection pools autovacuum and database backup recovery",
+      "expected_skill_ids": [
+        "data-engineering/postgresql"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "sql-optimization",
+      "task": "Analyze slow SQL query using EXPLAIN ANALYZE cardinality estimate composite index and execution plan",
+      "expected_skill_ids": [
+        "data-engineering/sql-optimization"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "database-migrations",
+      "task": "Plan Flyway versioned database migrations expand-contract schema change and resumable backfill",
+      "expected_skill_ids": [
+        "data-engineering/database-migrations"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "redis",
+      "task": "Configure Redis maxmemory key eviction RDB AOF persistence and failover",
+      "expected_skill_ids": [
+        "data-engineering/redis"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "apache-kafka",
+      "task": "Review Apache Kafka producer consumer partition keys offsets commits and rebalances",
+      "expected_skill_ids": [
+        "data-engineering/apache-kafka"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "data-modelling",
+      "task": "Design dimensional data modelling fact table grain measures and relationships",
+      "expected_skill_ids": [
+        "data-engineering/data-modelling"
+      ],
+      "pack_id": "data-engineer"
+    },
+    {
+      "id": "data-pipelines",
+      "task": "Design ETL ELT data pipelines checkpointing streaming event-time windows and watermarks",
+      "expected_skill_ids": [
+        "data-engineering/data-pipelines"
+      ],
+      "pack_id": "data-engineer",
+      "context_path": "contexts/data-platform.md"
+    },
+    {
+      "id": "data-quality",
+      "task": "Define data quality assertions uniqueness completeness freshness and reconciliation thresholds",
+      "expected_skill_ids": [
+        "data-engineering/data-quality"
+      ],
+      "pack_id": "data-engineer",
+      "context_path": "contexts/data-platform.md"
+    },
+    {
+      "id": "geology",
+      "task": "Sedimentary quartz feldspar mineralogy",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "entomology",
+      "task": "Butterfly wing pigmentation metamorphosis",
+      "expected_skill_ids": []
+    }
+  ]
+}

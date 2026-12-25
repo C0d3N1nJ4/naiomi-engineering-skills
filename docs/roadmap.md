@@ -34,6 +34,7 @@ Delivered baseline:
 - add dedicated testing and distributed systems skills covering containerized testing, browser/API testing, contracts, mutation testing, outbox, sagas, distributed transactions and caching
 - add platform engineering skills for containers, Kubernetes, Terraform, CI/CD, GitOps, Google Cloud, OpenTelemetry and SRE
 - add Kotlin, Python, TypeScript, JavaScript and frontend engineering guidance including SvelteKit, React and accessibility
+- add data engineering guidance including PostgreSQL, SQL optimization, migrations, Redis, Kafka, modelling, pipelines and data quality
 
 Next candidates:
 
@@ -117,7 +118,7 @@ Delivered:
 - document folder-placement rules and validate required skill placement
 - generate repository catalog and machine-readable skill registry
 - export native Agent Skills packages and verify them in CI
-- define curated role-based skill packs, including frontend engineering, and support selective export
+- define curated role-based skill packs, including frontend and data engineering, and support selective export
 
 Next candidates:
 

@@ -176,6 +176,7 @@ Choose a role-specific starting point rather than installing every skill.
 | `platform-engineer` | Configuration, observability, delivery and operational security |
 | `security-engineer` | Threat modelling, identity, secure APIs and AI security |
 | `frontend-engineer` | TypeScript, JavaScript, SvelteKit, React, accessibility and browser testing |
+| `data-engineer` | PostgreSQL, SQL, Redis, Kafka, data modelling, pipelines and data quality |
 
 ```bash
 python scripts/generate_agent_skills.py --list-packs
