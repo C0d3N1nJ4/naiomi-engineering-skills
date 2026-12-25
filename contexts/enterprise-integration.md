@@ -76,6 +76,10 @@ Version contracts and mappings, deploy backward-compatible consumers before prod
 - [Error Handling](../skills/software-engineering/error-handling.md)
 - [Observability](../skills/software-engineering/observability.md)
 - [PII and GDPR](../skills/security/pii-gdpr.md)
+- [Contract Testing](../skills/testing/contract-testing.md)
+- [Transactional Outbox](../skills/distributed-systems/transactional-outbox.md)
+- [Saga Pattern](../skills/distributed-systems/saga-pattern.md)
+- [Distributed Transactions](../skills/distributed-systems/distributed-transactions.md)
 
 ## AI Assistant Prompts
 
