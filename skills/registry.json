@@ -416,6 +416,78 @@
       "when_not_to_use": "Do not use them to accelerate CPU-bound work, bypass downstream capacity limits, or conceal blocking inside synchronized or native code."
     },
     {
+      "id": "platform-engineering/docker",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/docker.md",
+      "title": "Docker Skill",
+      "description": "Design reproducible Docker container images with multi-stage builds, minimal runtime contents, secure build inputs and predictable application startup.",
+      "when_to_use": "- Writing or reviewing a Dockerfile, image build or container runtime configuration.\n- Reducing image size and removing build tools from runtime layers.\n- Building an OCI image for local development and deployment.",
+      "when_not_to_use": "- Selecting cluster scheduling and workload orchestration; use Kubernetes guidance.\n- A repository does not need a deployable container artifact."
+    },
+    {
+      "id": "platform-engineering/github-actions",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/github-actions.md",
+      "title": "GitHub Actions Skill",
+      "description": "Design secure GitHub Actions CI/CD workflows with explicit triggers, permissions, pinned dependencies, reproducible tests, artifacts and authorized deployments.",
+      "when_to_use": "- Creating a GitHub Actions workflow for build, test, packaging or release.\n- Reviewing workflow permissions, third-party actions, OIDC and untrusted pull request boundaries.\n- Improving CI concurrency, isolation and failure diagnostics.",
+      "when_not_to_use": "- Implementing application tests rather than pipeline execution.\n- Deploying to environments with a mandated different orchestration system."
+    },
+    {
+      "id": "platform-engineering/gitops",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/gitops.md",
+      "title": "GitOps Skill",
+      "description": "Use GitOps to manage declarative, versioned deployment state with an automated pull-based reconciliation controller, auditable promotion and drift detection.",
+      "when_to_use": "- Designing GitOps reconciliation with Argo CD or Flux.\n- Managing desired state, environment promotion and configuration drift.\n- Planning rollback and emergency changes in a reconciled environment.",
+      "when_not_to_use": "- A small application uses a simpler approved release pipeline without reconciliation needs.\n- Managing imperative database migrations without a safe declarative lifecycle."
+    },
+    {
+      "id": "platform-engineering/google-cloud",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/google-cloud.md",
+      "title": "Google Cloud Skill",
+      "description": "Design Google Cloud application deployments using Cloud Run, Artifact Registry, Cloud SQL, managed runtime identities and Secret Manager, selecting services based on cost, workload and security requirements.",
+      "when_to_use": "- Deploying a containerized service to Google Cloud Run with managed dependencies.\n- Choosing between Cloud Run, GKE and other managed execution options.\n- Planning cloud IAM, private connectivity, budgets and recovery.",
+      "when_not_to_use": "- Another provider is mandated by the project.\n- A local or self-hosted application meets the constraints more simply."
+    },
+    {
+      "id": "platform-engineering/kubernetes",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/kubernetes.md",
+      "title": "Kubernetes Skill",
+      "description": "Design and review Kubernetes workloads, including deployments, readiness/liveness/startup probes, resource sizing, scheduling, rolling updates and workload security.",
+      "when_to_use": "- Creating a Kubernetes Deployment, Service, workload manifest or Helm values.\n- Debugging pod readiness, resource requests, rollout and restart behavior.\n- Designing resilient workload placement and scoped access.",
+      "when_not_to_use": "- A managed container service can satisfy requirements with less operational burden.\n- Building container image layers rather than orchestrating workloads."
+    },
+    {
+      "id": "platform-engineering/opentelemetry",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/opentelemetry.md",
+      "title": "OpenTelemetry Skill",
+      "description": "Implement OpenTelemetry traces, metrics and logs with context propagation, collector pipelines and controlled telemetry cardinality, sampling and privacy.",
+      "when_to_use": "- Instrumenting distributed requests with OpenTelemetry SDK or automatic instrumentation.\n- Configuring OTLP exporters, collector pipelines and trace context propagation.\n- Correlating cross-service traces with metrics and logs.",
+      "when_not_to_use": "- Defining SLO policy or incident management without an instrumentation change.\n- A single local script does not need distributed instrumentation."
+    },
+    {
+      "id": "platform-engineering/site-reliability-engineering",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/site-reliability-engineering.md",
+      "title": "Site Reliability Engineering Skill",
+      "description": "Apply site reliability engineering to define service-level indicators (SLIs), objectives (SLOs), error budgets, burn-rate alerts, incident response and operational toil reduction.",
+      "when_to_use": "- Defining an SLO and error budget for a user-facing service.\n- Designing burn-rate alerts, incident response and reliability planning.\n- Prioritizing reliability improvements using user impact.",
+      "when_not_to_use": "- Selecting a logging or instrumentation library only.\n- An objective has not been agreed and user impact is still unknown; first clarify the service boundary."
+    },
+    {
+      "id": "platform-engineering/terraform",
+      "category": "platform-engineering",
+      "path": "skills/platform-engineering/terraform.md",
+      "title": "Terraform Skill",
+      "description": "Design Terraform infrastructure as code with reusable modules, protected remote state, locking, reviewed plans and controlled applies.",
+      "when_to_use": "- Creating Terraform modules, provider configuration or infrastructure plans.\n- Managing Terraform state, imports, drift, replacement and environment boundaries.\n- Reviewing infrastructure changes before deployment.",
+      "when_not_to_use": "- Managing application source or runtime service configuration only.\n- An existing supported infrastructure controller owns the same resources."
+    },
+    {
       "id": "security/authentication",
       "category": "security",
       "path": "skills/security/authentication.md",

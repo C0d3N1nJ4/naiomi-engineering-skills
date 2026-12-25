@@ -122,7 +122,15 @@
         "testing/testcontainers",
         "distributed-systems/transactional-outbox",
         "distributed-systems/distributed-transactions",
-        "distributed-systems/caching"
+        "distributed-systems/caching",
+        "platform-engineering/docker",
+        "platform-engineering/kubernetes",
+        "platform-engineering/terraform",
+        "platform-engineering/github-actions",
+        "platform-engineering/gitops",
+        "platform-engineering/google-cloud",
+        "platform-engineering/opentelemetry",
+        "platform-engineering/site-reliability-engineering"
       ]
     },
     {

@@ -32,6 +32,7 @@ Delivered baseline:
 - create architecture decision record template
 - create release readiness checklist
 - add dedicated testing and distributed systems skills covering containerized testing, browser/API testing, contracts, mutation testing, outbox, sagas, distributed transactions and caching
+- add platform engineering skills for containers, Kubernetes, Terraform, CI/CD, GitOps, Google Cloud, OpenTelemetry and SRE
 
 Next candidates:
 

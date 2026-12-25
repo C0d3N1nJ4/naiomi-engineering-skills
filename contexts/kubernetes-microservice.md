@@ -75,6 +75,11 @@ Build once and promote the same immutable artifact. Define requests/limits, disr
 - [Observability](../skills/software-engineering/observability.md)
 - [Zero Trust](../skills/security/zero-trust.md)
 - [Secrets Management](../skills/security/secrets-management.md)
+- [Kubernetes](../skills/platform-engineering/kubernetes.md)
+- [Docker](../skills/platform-engineering/docker.md)
+- [GitOps](../skills/platform-engineering/gitops.md)
+- [OpenTelemetry](../skills/platform-engineering/opentelemetry.md)
+- [Site Reliability Engineering](../skills/platform-engineering/site-reliability-engineering.md)
 
 ## AI Assistant Prompts
 
