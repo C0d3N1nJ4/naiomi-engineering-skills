@@ -112,7 +112,7 @@ Delivered:
 - validate required skill sections, titles, content, and internal links
 - check internal links
 - document folder-placement rules and validate required skill placement
-- generate repository catalog
+- generate repository catalog and machine-readable skill registry
 
 Next candidates:
 
