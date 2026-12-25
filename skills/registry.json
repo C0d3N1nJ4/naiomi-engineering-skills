@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "agentic-ai/a2a",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/a2a.md",
+      "title": "Agent-to-Agent Protocol Skill",
+      "description": "Help humans and AI assistants integrate independent agent systems through the A2A protocol without exposing their internal reasoning, memory, or tools.",
+      "when_to_use": "Use A2A when independently deployed agents need discovery, delegated tasks, artifacts, streaming, or long-running collaboration across frameworks or owners.",
+      "when_not_to_use": "Do not use A2A for ordinary tool calls, in-process subcomponents, or workflows that need simple synchronous APIs."
+    },
+    {
+      "id": "agentic-ai/agent-design",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/agent-design.md",
+      "title": "Agent Design Skill",
+      "description": "Help humans and AI assistants design bounded agents that pursue goals through models, tools, state, and explicit control loops.",
+      "when_to_use": "Use agents when tasks require adaptive multi-step decisions and tool use that fixed workflows cannot reasonably enumerate.",
+      "when_not_to_use": "Do not use an agent for deterministic workflows, simple classification, or high-impact autonomy without reliable approval and recovery controls."
+    },
+    {
+      "id": "agentic-ai/mcp",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/mcp.md",
+      "title": "Model Context Protocol Skill",
+      "description": "Help humans and AI assistants build interoperable MCP hosts, clients, and servers that expose focused tools, resources, and prompts safely.",
+      "when_to_use": "Use MCP when multiple AI hosts need a standardized connection to reusable context or capabilities.",
+      "when_not_to_use": "Do not add MCP for one private in-process function, or treat protocol support as authorization and product design."
+    },
+    {
+      "id": "agentic-ai/memory",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/memory.md",
+      "title": "Agent Memory Skill",
+      "description": "Help humans and AI assistants design short- and long-term memory that improves continuity without compromising privacy or correctness.",
+      "when_to_use": "Use memory when tasks span turns or sessions and durable user-approved facts materially improve future behavior.",
+      "when_not_to_use": "Do not store information merely because it appeared in a conversation, or use memory as a substitute for authoritative business data."
+    },
+    {
+      "id": "agentic-ai/multi-agent-systems",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/multi-agent-systems.md",
+      "title": "Multi-Agent Systems Skill",
+      "description": "Help humans and AI assistants design systems where multiple bounded agents collaborate with clear ownership and controlled communication.",
+      "when_to_use": "Use multiple agents when tasks have genuinely separable expertise, parallel work, independent trust domains, or peer systems requiring interoperability.",
+      "when_not_to_use": "Do not split one coherent task into agent roles for novelty, or add agents when ordinary modules and workflows suffice."
+    },
+    {
+      "id": "agentic-ai/planning-and-reflection",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/planning-and-reflection.md",
+      "title": "Agent Planning and Reflection Skill",
+      "description": "Help humans and AI assistants use plans and bounded self-review to improve multi-step execution without creating wasteful loops.",
+      "when_to_use": "Use planning for tasks with dependencies, uncertain branches, multiple tools, or expensive mistakes; use reflection at meaningful checkpoints.",
+      "when_not_to_use": "Do not require elaborate plans for one-step actions or repeated reflection without new evidence."
+    },
+    {
+      "id": "agentic-ai/tool-calling",
+      "category": "agentic-ai",
+      "path": "skills/agentic-ai/tool-calling.md",
+      "title": "Tool Calling Skill",
+      "description": "Help humans and AI assistants expose and invoke tools safely, predictably, and observably.",
+      "when_to_use": "Use this skill when a model must read external state, compute with trusted code, or request controlled actions.",
+      "when_not_to_use": "Do not expose a tool when plain context is sufficient or when its authority cannot be safely constrained."
+    },
+    {
+      "id": "ai-engineering/ai-security",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/ai-security.md",
+      "title": "AI Security Skill",
+      "description": "Help humans and AI assistants threat-model and secure AI applications across data, models, retrieval, tools, users, and supply chains.",
+      "when_to_use": "Use this skill for AI design reviews, RAG, agents, model integrations, fine-tuning, sensitive workflows, and incident preparation.",
+      "when_not_to_use": "Do not replace specialist security review or claim model behavior is fully controllable."
+    },
+    {
+      "id": "ai-engineering/context-engineering",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/context-engineering.md",
+      "title": "Context Engineering Skill",
+      "description": "Help humans and AI assistants select, structure, and manage the information an AI application needs for each decision.",
+      "when_to_use": "Use this skill for system instructions, retrieval, conversation state, tool results, examples, and token-budget design.",
+      "when_not_to_use": "Do not add more context when the task, model, permissions, or source quality is the real problem."
+    },
+    {
+      "id": "ai-engineering/embeddings",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/embeddings.md",
+      "title": "Embeddings Skill",
+      "description": "Help humans and AI assistants use embeddings responsibly for semantic retrieval, clustering, recommendations, and similarity.",
+      "when_to_use": "Use embeddings when semantic proximity is useful and can be measured against a labeled task.",
+      "when_not_to_use": "Do not use embeddings for exact identifiers, authorization decisions, or as proof that two items mean the same thing."
+    },
+    {
+      "id": "ai-engineering/evaluation",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/evaluation.md",
+      "title": "AI Evaluation Skill",
+      "description": "Help humans and AI assistants measure AI application quality, safety, cost, and reliability before and after release.",
+      "when_to_use": "Use this skill for baselines, model/prompt/retrieval changes, release gates, experiments, and production monitoring.",
+      "when_not_to_use": "Do not reduce open-ended quality to one synthetic score or use model judges without calibration."
+    },
+    {
+      "id": "ai-engineering/guardrails",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/guardrails.md",
+      "title": "AI Guardrails Skill",
+      "description": "Help humans and AI assistants build layered controls around AI inputs, outputs, tools, data, and actions.",
+      "when_to_use": "Use this skill whenever model behavior can affect users, sensitive data, external systems, or regulated decisions.",
+      "when_not_to_use": "Do not present guardrails as guarantees or use output filtering instead of fixing excessive permissions."
+    },
+    {
+      "id": "ai-engineering/llmops",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/llmops.md",
+      "title": "LLMOps Skill",
+      "description": "Help humans and AI assistants deploy, observe, evaluate, and evolve AI applications safely in production.",
+      "when_to_use": "Use this skill for model gateways, prompt releases, evaluation gates, tracing, cost controls, incident response, and rollback.",
+      "when_not_to_use": "Do not create a heavy platform before workload, ownership, and service objectives are understood."
+    },
+    {
+      "id": "ai-engineering/prompt-engineering",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/prompt-engineering.md",
+      "title": "Prompt Engineering Skill",
+      "description": "Help humans and AI assistants design prompts that produce useful, testable behavior in real applications.",
+      "when_to_use": "Use this skill when defining model instructions, structured outputs, few-shot examples, or prompt changes.",
+      "when_not_to_use": "Do not use prompting to compensate for missing data, unsafe permissions, deterministic logic better implemented in code, or an unsuitable model."
+    },
+    {
+      "id": "ai-engineering/rag-guidelines",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/rag-guidelines.md",
+      "title": "Retrieval-Augmented Generation Guidelines Skill",
+      "description": "Help humans and AI assistants build retrieval-augmented generation systems that ground outputs in authorized evidence.",
+      "when_to_use": "Use RAG when answers depend on private, changing, large, or source-citable knowledge not reliably present in the model.",
+      "when_not_to_use": "Do not use RAG for deterministic lookups better served by a database/API, or when no trustworthy corpus exists."
+    },
+    {
+      "id": "ai-engineering/vector-databases",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/vector-databases.md",
+      "title": "Vector Databases Skill",
+      "description": "Help humans and AI assistants select and operate vector search storage for production AI workloads.",
+      "when_to_use": "Use a vector database when approximate similarity search, metadata filtering, and corpus scale justify specialized indexing.",
+      "when_not_to_use": "Do not add one when an existing database extension or exact small-corpus search meets measured requirements."
+    },
+    {
+      "id": "api-design/api-security",
+      "category": "api-design",
+      "path": "skills/api-design/api-security.md",
+      "title": "API Security Skill",
+      "description": "Help humans and AI assistants threat-model and apply layered security controls to API contracts and implementations.",
+      "when_to_use": "Use this skill for new endpoints, authentication or authorization changes, sensitive data, partner APIs, webhooks, and security reviews.",
+      "when_not_to_use": "Do not replace organization policy, specialist review, or compliance validation for high-risk systems."
+    },
+    {
+      "id": "api-design/api-versioning",
+      "category": "api-design",
+      "path": "skills/api-design/api-versioning.md",
+      "title": "API Versioning Skill",
+      "description": "Help humans and AI assistants evolve APIs without surprising consumers or multiplying versions unnecessarily.",
+      "when_to_use": "Use this skill when changing a published contract, defining compatibility policy, or planning deprecation and migration.",
+      "when_not_to_use": "Do not create a new version for every additive change or use versioning to avoid understanding consumer impact."
+    },
+    {
+      "id": "api-design/error-response-design",
+      "category": "api-design",
+      "path": "skills/api-design/error-response-design.md",
+      "title": "API Error Response Design Skill",
+      "description": "Help humans and AI assistants design stable, actionable, and safe API failure contracts.",
+      "when_to_use": "Use this skill for HTTP, GraphQL, or RPC error schemas, exception mapping, and client retry decisions.",
+      "when_not_to_use": "Do not expose internal exceptions directly or invent protocol-specific error behavior without considering its native conventions."
+    },
+    {
+      "id": "api-design/graphql-guidelines",
+      "category": "api-design",
+      "path": "skills/api-design/graphql-guidelines.md",
+      "title": "GraphQL Guidelines Skill",
+      "description": "Help humans and AI assistants design evolvable GraphQL schemas with efficient resolvers and bounded execution.",
+      "when_to_use": "Use this skill when clients need flexible graph-shaped reads, multiple views over connected domain data, or schema-driven collaboration.",
+      "when_not_to_use": "Do not choose GraphQL for simple fixed APIs, unbounded public querying without operational controls, file transfer, or event streaming."
+    },
+    {
+      "id": "api-design/grpc-guidelines",
+      "category": "api-design",
+      "path": "skills/api-design/grpc-guidelines.md",
+      "title": "gRPC Guidelines Skill",
+      "description": "Help humans and AI assistants design efficient, evolvable gRPC services and Protocol Buffer contracts.",
+      "when_to_use": "Use this skill for typed service-to-service RPC, polyglot internal APIs, streaming, and latency-sensitive contracts with controlled consumers.",
+      "when_not_to_use": "Do not choose gRPC where browser reach, human readability, broad HTTP tooling, or asynchronous decoupling is the primary need."
+    },
+    {
+      "id": "api-design/idempotency",
+      "category": "api-design",
+      "path": "skills/api-design/idempotency.md",
+      "title": "API Idempotency Skill",
+      "description": "Help humans and AI assistants make retried API operations safe and behaviorally predictable.",
+      "when_to_use": "Use this skill for create, payment, job-submission, webhook, message-consumption, and other operations that clients or infrastructure may retry.",
+      "when_not_to_use": "Do not add idempotency storage to naturally safe reads or pretend an operation is idempotent when downstream side effects are not controlled."
+    },
+    {
+      "id": "api-design/openapi-guidelines",
+      "category": "api-design",
+      "path": "skills/api-design/openapi-guidelines.md",
+      "title": "OpenAPI Guidelines Skill",
+      "description": "Help humans and AI assistants create authoritative, reviewable OpenAPI contracts that support implementation, clients, documentation, and testing.",
+      "when_to_use": "Use this skill when designing or maintaining HTTP APIs described with OpenAPI.",
+      "when_not_to_use": "Do not treat generated specifications as API-first design, or use OpenAPI for protocols it cannot represent accurately."
+    },
+    {
+      "id": "api-design/pagination-filtering-sorting",
+      "category": "api-design",
+      "path": "skills/api-design/pagination-filtering-sorting.md",
+      "title": "Pagination, Filtering, and Sorting Skill",
+      "description": "Help humans and AI assistants design bounded, stable collection queries that perform predictably as data grows.",
+      "when_to_use": "Use this skill for list, search, feed, and administrative APIs returning potentially large result sets.",
+      "when_not_to_use": "Do not paginate tiny fixed enumerations or expose arbitrary query capabilities without a controlled search model."
+    },
+    {
+      "id": "api-design/rest-api-design",
+      "category": "api-design",
+      "path": "skills/api-design/rest-api-design.md",
+      "title": "REST API Design Skill",
+      "description": "Help humans and AI assistants design predictable HTTP APIs around consumer tasks and stable domain concepts.",
+      "when_to_use": "Use this skill for resource-oriented request/response APIs, public contracts, and REST API reviews.",
+      "when_not_to_use": "Do not force REST onto streaming, event distribution, or low-latency RPC workloads better served by another protocol."
+    },
+    {
+      "id": "architecture/api-first-design",
+      "category": "architecture",
+      "path": "skills/architecture/api-first-design.md",
+      "title": "API-First Design Skill",
+      "description": "Help humans and AI assistants design and review a consumer-oriented API contract before coupling consumers to an implementation.",
+      "when_to_use": "Use this skill for APIs shared across teams or organizations, public interfaces, parallel client/server work, generated tooling, or contracts requiring governed evolution.",
+      "when_not_to_use": "Do not use a heavy governance process for private, short-lived interfaces; do not freeze a contract before user needs and domain semantics are understood."
+    },
+    {
+      "id": "architecture/clean-architecture",
+      "category": "architecture",
+      "path": "skills/architecture/clean-architecture.md",
+      "title": "Clean Architecture Skill",
+      "description": "Help humans and AI assistants protect enterprise and application rules from delivery, storage, and framework details.",
+      "when_to_use": "Use this skill for long-lived systems with significant business policy, multiple interfaces, or infrastructure expected to change independently.",
+      "when_not_to_use": "Do not use it for small CRUD services, prototypes, or domains whose rules are too uncertain to justify stable inner boundaries."
+    },
+    {
+      "id": "architecture/cqrs",
+      "category": "architecture",
+      "path": "skills/architecture/cqrs.md",
+      "title": "CQRS Skill",
+      "description": "Help humans and AI assistants separate models that change state from models optimized to answer queries.",
+      "when_to_use": "Use this skill when read and write needs differ substantially, complex commands require strong invariant handling, or multiple projections serve distinct query patterns.",
+      "when_not_to_use": "Do not use it for ordinary CRUD, when immediate read-after-write consistency is mandatory everywhere, or solely to improve slow queries before measuring simpler options."
+    },
+    {
+      "id": "architecture/domain-driven-design",
+      "category": "architecture",
+      "path": "skills/architecture/domain-driven-design.md",
+      "title": "Domain-Driven Design Skill",
+      "description": "Help humans and AI assistants model complex business behavior using shared language, explicit boundaries, and domain-focused design.",
+      "when_to_use": "Use this skill when business rules are complex or changing, domain experts are available, terminology causes defects, or multiple models need clear boundaries.",
+      "when_not_to_use": "Do not use tactical patterns for simple CRUD, infrastructure utilities, or when domain access is too limited to validate a model."
+    },
+    {
+      "id": "architecture/event-driven-architecture",
+      "category": "architecture",
+      "path": "skills/architecture/event-driven-architecture.md",
+      "title": "Event-Driven Architecture Skill",
+      "description": "Help humans and AI assistants design systems whose components communicate through facts about state changes.",
+      "when_to_use": "Use this skill for asynchronous workflows, fan-out consumers, temporal decoupling, stream processing, or integrations that tolerate eventual consistency.",
+      "when_not_to_use": "Do not use it when an immediate consistent answer is required, event infrastructure cannot be operated reliably, or a direct call is clearer and sufficient."
+    },
+    {
+      "id": "architecture/event-sourcing",
+      "category": "architecture",
+      "path": "skills/architecture/event-sourcing.md",
+      "title": "Event Sourcing Skill",
+      "description": "Help humans and AI assistants model current state as the result of an ordered history of domain events.",
+      "when_to_use": "Use this skill when complete decision history has enduring business value, temporal queries or corrections are central, and domain behavior naturally produces meaningful events.",
+      "when_not_to_use": "Do not use it as a default audit log, for simple CRUD, when event semantics cannot be maintained long term, or when the team cannot operate migrations and replay safely."
+    },
+    {
+      "id": "architecture/hexagonal-architecture",
+      "category": "architecture",
+      "path": "skills/architecture/hexagonal-architecture.md",
+      "title": "Hexagonal Architecture Skill",
+      "description": "Help humans and AI assistants isolate application behavior from delivery mechanisms and external systems through ports and adapters.",
+      "when_to_use": "Use this skill when business logic must survive framework changes, a capability has multiple entry points or integrations, or boundary testing matters.",
+      "when_not_to_use": "Do not use it for tiny scripts, short-lived prototypes, or simple CRUD where port abstractions would exceed the likely change."
+    },
+    {
+      "id": "architecture/layered-architecture",
+      "category": "architecture",
+      "path": "skills/architecture/layered-architecture.md",
+      "title": "Layered Architecture Skill",
+      "description": "Help humans and AI assistants organize a system into ordered presentation, application, domain, and infrastructure concerns.",
+      "when_to_use": "Use this skill for conventional business applications, clear request/response workflows, teams needing familiar boundaries, or systems where independent deployment is unnecessary.",
+      "when_not_to_use": "Do not use it for ultra-low-latency paths, highly asynchronous domains, or when layers would only wrap CRUD calls without adding a useful boundary."
+    },
+    {
+      "id": "architecture/microservices",
+      "category": "architecture",
+      "path": "skills/architecture/microservices.md",
+      "title": "Microservices Architecture Skill",
+      "description": "Help humans and AI assistants decide whether and how to build independently owned, deployed, and operated services.",
+      "when_to_use": "Use this skill when proven business boundaries need independent release or scaling, teams can own production services, and distributed-system costs are justified.",
+      "when_not_to_use": "Do not use it to imitate large companies, split a small team’s CRUD application, avoid modular design, or compensate for weak delivery practices."
+    },
+    {
+      "id": "architecture/modular-monolith",
+      "category": "architecture",
+      "path": "skills/architecture/modular-monolith.md",
+      "title": "Modular Monolith Skill",
+      "description": "Help humans and AI assistants build one deployable application with strongly isolated, business-aligned modules.",
+      "when_to_use": "Use this skill when a domain needs clear ownership but not independent deployment, a team wants simple operations, or service boundaries remain uncertain.",
+      "when_not_to_use": "Do not use it when capabilities require independently scaled technology stacks, strict runtime isolation, or autonomous release cycles that one deployment cannot support."
+    },
+    {
+      "id": "java/gradle-guidelines",
+      "category": "java",
+      "path": "skills/java/gradle-guidelines.md",
+      "title": "Gradle Guidelines Skill",
+      "description": "Help humans and AI assistants maintain fast, reproducible, secure Gradle builds for enterprise Java projects.",
+      "when_to_use": "Use this skill when creating or changing Gradle builds, dependency management, plugins, test tasks, or CI behavior.",
+      "when_not_to_use": "Do not introduce Gradle into repositories standardized on another build tool or rewrite stable builds without a measurable goal."
+    },
+    {
+      "id": "java/java-21-guidelines",
+      "category": "java",
+      "path": "skills/java/java-21-guidelines.md",
+      "title": "Java 21 Guidelines Skill",
+      "description": "Help humans and AI assistants write maintainable enterprise Java 21 using modern language features without sacrificing clarity, compatibility, or operability.",
+      "when_to_use": "Use this skill when creating, modernizing, or reviewing Java 21 production code.",
+      "when_not_to_use": "Do not use Java 21 features when the project toolchain or runtime targets an earlier release, or when repository rules require another style."
+    },
+    {
+      "id": "java/java-25-guidelines",
+      "category": "java",
+      "path": "skills/java/java-25-guidelines.md",
+      "title": "Java 25 Guidelines Skill",
+      "description": "Help humans and AI assistants write maintainable Java 25 code using its permanent language and library features while treating preview, incubator, experimental, and runtime features deliberately.",
+      "when_to_use": "Use this skill when creating, modernizing, or reviewing code whose build and production runtime target Java 25.",
+      "when_not_to_use": "Do not use Java 25 APIs or class-file output when consumers must run on an earlier Java release. For reusable libraries, follow the documented minimum Java version rather than the developer workstation's JDK."
+    },
+    {
+      "id": "java/pattern-matching",
+      "category": "java",
+      "path": "skills/java/pattern-matching.md",
+      "title": "Java Pattern Matching Skill",
+      "description": "Help humans and AI assistants use Java 21 pattern matching for safer, clearer type-driven control flow.",
+      "when_to_use": "Use pattern variables and pattern `switch` for heterogeneous values, sealed hierarchies, and concise type refinement.",
+      "when_not_to_use": "Do not use type switches where polymorphism better owns behavior or where branching exposes domain logic in the wrong layer."
+    },
+    {
+      "id": "java/records",
+      "category": "java",
+      "path": "skills/java/records.md",
+      "title": "Java Records Skill",
+      "description": "Help humans and AI assistants use records for transparent, immutable data carriers with well-defined value semantics.",
+      "when_to_use": "Use records for DTOs, commands, events, query results, keys, and value objects whose state defines their identity.",
+      "when_not_to_use": "Do not use records for mutable lifecycle entities, framework proxies, types requiring hidden state, or abstractions whose API should not expose their representation."
+    },
+    {
+      "id": "java/sealed-classes",
+      "category": "java",
+      "path": "skills/java/sealed-classes.md",
+      "title": "Java Sealed Classes Skill",
+      "description": "Help humans and AI assistants model a deliberately closed set of domain alternatives.",
+      "when_to_use": "Use sealed types for finite result states, commands, domain events, policies, or algebraic-style hierarchies controlled by one module.",
+      "when_not_to_use": "Do not seal extension points intended for third parties, plugin APIs, or hierarchies whose variants change independently."
+    },
+    {
+      "id": "java/virtual-threads",
+      "category": "java",
+      "path": "skills/java/virtual-threads.md",
+      "title": "Java Virtual Threads Skill",
+      "description": "Help humans and AI assistants use virtual threads for high-concurrency, blocking I/O workloads while preserving simple thread-per-task code.",
+      "when_to_use": "Use virtual threads when many independent tasks spend substantial time blocked on network, database, or file I/O.",
+      "when_not_to_use": "Do not use them to accelerate CPU-bound work, bypass downstream capacity limits, or conceal blocking inside synchronized or native code."
+    },
+    {
+      "id": "security/authentication",
+      "category": "security",
+      "path": "skills/security/authentication.md",
+      "title": "Authentication Skill",
+      "description": "Help humans and AI assistants verify human and workload identities and manage authentication sessions safely.",
+      "when_to_use": "Use this skill for login, MFA, account recovery, sessions, service identity, and authentication review.",
+      "when_not_to_use": "Do not confuse authentication with authorization or build a custom identity provider without compelling, reviewed requirements."
+    },
+    {
+      "id": "security/authorization",
+      "category": "security",
+      "path": "skills/security/authorization.md",
+      "title": "Authorization Skill",
+      "description": "Help humans and AI assistants enforce who may perform which action on which resource under what conditions.",
+      "when_to_use": "Use this skill for APIs, UIs, services, background jobs, data access, and multi-tenant systems.",
+      "when_not_to_use": "Do not infer policy from role names, client behavior, or authentication alone."
+    },
+    {
+      "id": "security/jwt-guidelines",
+      "category": "security",
+      "path": "skills/security/jwt-guidelines.md",
+      "title": "JWT Guidelines Skill",
+      "description": "Help humans and AI assistants issue, validate, store, and rotate JSON Web Tokens safely.",
+      "when_to_use": "Use JWTs when a signed, bounded, interoperable claim set is required across trust boundaries.",
+      "when_not_to_use": "Do not use JWTs for server-side sessions by default, as encrypted storage, or when immediate revocation is essential without supporting infrastructure."
+    },
+    {
+      "id": "security/oauth2-oidc",
+      "category": "security",
+      "path": "skills/security/oauth2-oidc.md",
+      "title": "OAuth 2.0 and OpenID Connect Skill",
+      "description": "Help humans and AI assistants implement delegated authorization with OAuth 2.0 and user authentication with OpenID Connect.",
+      "when_to_use": "Use this skill for browser/mobile login, API access delegation, service clients, and identity-provider integration.",
+      "when_not_to_use": "Do not use access tokens as proof of login, invent grant types, or implement an authorization server casually."
+    },
+    {
+      "id": "security/owasp-top-10",
+      "category": "security",
+      "path": "skills/security/owasp-top-10.md",
+      "title": "OWASP Top 10 Skill",
+      "description": "Help humans and AI assistants use the OWASP Top 10:2025 as an application-security awareness and review framework.",
+      "when_to_use": "Use this skill during design, implementation review, testing strategy, training, and security backlog creation.",
+      "when_not_to_use": "Do not treat the Top 10 as a complete threat model, compliance certification, or exhaustive vulnerability checklist."
+    },
+    {
+      "id": "security/pii-gdpr",
+      "category": "security",
+      "path": "skills/security/pii-gdpr.md",
+      "title": "PII and GDPR Skill",
+      "description": "Help humans and AI assistants apply privacy-by-design practices to personal data and surface decisions requiring legal or privacy review.",
+      "when_to_use": "Use this skill when collecting, processing, sharing, profiling, retaining, exporting, or deleting information related to people.",
+      "when_not_to_use": "Do not present this skill as legal advice or infer lawful basis, jurisdiction, or retention policy without authorized review."
+    },
+    {
+      "id": "security/prompt-injection",
+      "category": "security",
+      "path": "skills/security/prompt-injection.md",
+      "title": "Prompt Injection Defense Skill",
+      "description": "Help humans and AI assistants reduce the impact of direct and indirect prompt injection in AI-enabled applications.",
+      "when_to_use": "Use this skill whenever models consume user, retrieved, web, file, email, tool, image, or agent-provided content.",
+      "when_not_to_use": "Do not claim prompt injection can be solved by one prompt, classifier, delimiter, or deny-list."
+    },
+    {
+      "id": "security/secrets-management",
+      "category": "security",
+      "path": "skills/security/secrets-management.md",
+      "title": "Secrets Management Skill",
+      "description": "Help humans and AI assistants control credentials, keys, certificates, and tokens throughout their lifecycle.",
+      "when_to_use": "Use this skill for application credentials, CI/CD, cloud access, signing/encryption keys, third-party tokens, and incident response.",
+      "when_not_to_use": "Do not classify public identifiers or ordinary configuration as secrets, and do not invent cryptographic key management without specialist input."
+    },
+    {
+      "id": "security/secure-coding",
+      "category": "security",
+      "path": "skills/security/secure-coding.md",
+      "title": "Secure Coding Skill",
+      "description": "Help humans and AI assistants prevent, detect, and safely handle security defects throughout implementation.",
+      "when_to_use": "Use this skill for production code, reviews, dependency changes, data handling, integrations, and security-sensitive fixes.",
+      "when_not_to_use": "Do not treat it as a substitute for threat modeling, platform controls, penetration testing, or specialist review."
+    },
+    {
+      "id": "security/threat-modeling",
+      "category": "security",
+      "path": "skills/security/threat-modeling.md",
+      "title": "Threat Modeling Skill",
+      "description": "Help humans and AI assistants identify credible abuse paths early and select proportionate security controls.",
+      "when_to_use": "Use this skill for new systems, major data or trust-boundary changes, sensitive features, AI/tool integrations, and incident learning.",
+      "when_not_to_use": "Do not perform a generic checklist exercise without architecture context, owners, or authority to resolve risks."
+    },
+    {
+      "id": "security/zero-trust",
+      "category": "security",
+      "path": "skills/security/zero-trust.md",
+      "title": "Zero Trust Skill",
+      "description": "Help humans and AI assistants apply resource-centric, continuously evaluated access controls without trusting network location.",
+      "when_to_use": "Use this skill for enterprise access, cloud/hybrid systems, service identity, remote work, and segmentation modernization.",
+      "when_not_to_use": "Do not use “zero trust” as a product label, a one-time migration, or a reason to ignore availability and usability."
+    },
+    {
+      "id": "software-engineering/clean-code",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/clean-code.md",
+      "title": "Clean Code Skill",
+      "description": "Help humans and AI coding assistants write and review code that is easy to read, change, test, and safely maintain.\n\nThis skill focuses on clarity, naming, structure, small units of behavior, and reducing accidental complexity. It is most useful during implementation, code review, refactoring, and assistant-generated code cleanup.",
+      "when_to_use": "Use this skill when:\n\n- implementing new application or library code\n- reviewing generated or human-written code for readability\n- simplifying code before adding behavior\n- preparing code for long-term ownership\n- explaining why a change is hard to understand",
+      "when_not_to_use": "Do not use this skill when:\n\n- performance constraints require a deliberate low-level implementation first\n- repository-specific style rules already define a different convention\n- the code is generated and not intended for manual editing\n- a larger architectural problem must be addressed before local cleanup matters"
+    },
+    {
+      "id": "software-engineering/code-smells",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/code-smells.md",
+      "title": "Code Smells Skill",
+      "description": "Help humans and AI coding assistants identify code patterns that suggest deeper design, readability, testing, or maintainability problems.\n\nCode smells are signals for investigation. They are not automatic proof that code is wrong.",
+      "when_to_use": "Use this skill when:\n\n- reviewing code for maintainability risks\n- deciding where refactoring would help\n- explaining why code feels hard to change\n- assessing assistant-generated implementations\n- preparing technical debt notes\n- planning incremental improvements",
+      "when_not_to_use": "Do not use this skill when:\n\n- the goal is to enforce formatting only\n- code is generated, vendored, or intentionally mechanical\n- a smell is already accepted as a tradeoff with documented rationale\n- identifying smells would distract from an urgent correctness or security issue"
+    },
+    {
+      "id": "software-engineering/dry-kiss-yagni",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/dry-kiss-yagni.md",
+      "title": "DRY, KISS, YAGNI Skill",
+      "description": "Help humans and AI coding assistants balance reuse, simplicity, and restraint when writing or reviewing software.\n\nThis skill prevents two common failures: duplicating important logic until it diverges, and abstracting too early until simple work becomes difficult.",
+      "when_to_use": "Use this skill when:\n\n- deciding whether to extract shared code\n- reviewing duplicate logic\n- evaluating proposed abstractions\n- simplifying an implementation plan\n- challenging unnecessary configuration, indirection, or framework use",
+      "when_not_to_use": "Do not use this skill when:\n\n- duplication is temporary and part of a safe migration plan\n- regulatory, security, or correctness requirements demand explicit repetition\n- performance constraints require specialized implementations\n- the team has already chosen a pattern for consistency across the codebase"
+    },
+    {
+      "id": "software-engineering/error-handling",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/error-handling.md",
+      "title": "Error Handling Skill",
+      "description": "Help humans and AI coding assistants design, implement, and review error handling that preserves correctness, debuggability, and user trust.\n\nThis skill covers validation failures, expected domain errors, unexpected exceptions, retries, boundaries, and Java exception practices.",
+      "when_to_use": "Use this skill when:\n\n- adding or reviewing exception handling\n- designing API or service error responses\n- handling validation and domain failures\n- integrating with external systems\n- adding retries, fallbacks, or compensation logic\n- debugging swallowed or misleading failures",
+      "when_not_to_use": "Do not use this skill when:\n\n- the repository already has a stricter error taxonomy for the affected layer\n- the task is only about observability without behavior changes\n- the failure mode requires product, legal, or security decision-making first\n- retry behavior could cause unsafe duplicate side effects without deeper design review"
+    },
+    {
+      "id": "software-engineering/logging",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/logging.md",
+      "title": "Logging Skill",
+      "description": "Help humans and AI coding assistants add and review logs that support debugging, operations, auditability, and incident response without creating noise or leaking sensitive data.\n\nThis skill focuses on application logs, log levels, structured fields, Java logging practices, and the relationship between logs and observability.",
+      "when_to_use": "Use this skill when:\n\n- adding logs to new or changed behavior\n- reviewing noisy or missing logs\n- debugging production issues\n- instrumenting boundary calls or important state transitions\n- improving log safety and consistency\n- replacing `System.out` or ad hoc prints",
+      "when_not_to_use": "Do not use this skill when:\n\n- metrics, traces, or alerts are the primary need\n- logging requirements are governed by a stricter compliance standard\n- sensitive data handling is unclear and requires security review first\n- logs would mask a missing error handling or testing strategy"
+    },
+    {
+      "id": "software-engineering/observability",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/observability.md",
+      "title": "Observability Skill",
+      "description": "Help humans and AI coding assistants design and review telemetry that makes software understandable in development, staging, and production.\n\nThis skill covers the practical use of logs, metrics, traces, health checks, dashboards, and alerts so teams can detect, explain, and respond to system behavior.",
+      "when_to_use": "Use this skill when:\n\n- adding a new service, job, endpoint, or integration\n- changing behavior that affects reliability or latency\n- designing metrics, traces, dashboards, or alerts\n- reviewing whether a production issue would be diagnosable\n- improving support for incident response\n- instrumenting Java services or distributed systems",
+      "when_not_to_use": "Do not use this skill when:\n\n- the task is only about local debug logging\n- telemetry requirements are governed by a stricter platform standard\n- sensitive data classification is unknown\n- the system behavior is not yet defined well enough to measure"
+    },
+    {
+      "id": "software-engineering/performance-basics",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/performance-basics.md",
+      "title": "Performance Basics Skill",
+      "description": "Help humans and AI coding assistants reason about basic software performance without guessing, over-optimizing, or hiding correctness problems.\n\nThis skill covers measurement, algorithmic complexity, resource use, I/O, database access, Java runtime considerations, and practical review habits.",
+      "when_to_use": "Use this skill when:\n\n- reviewing code that may affect latency, throughput, memory, or cost\n- investigating slow behavior\n- designing data processing or API endpoints\n- adding loops, database calls, external calls, or caching\n- evaluating assistant-generated implementations for performance risks",
+      "when_not_to_use": "Do not use this skill when:\n\n- correctness is not yet established\n- performance requirements are unknown and the code path is not critical\n- specialized tuning requires profiling, load testing, or runtime expertise\n- security, data integrity, or user safety would be weakened by optimization"
+    },
+    {
+      "id": "software-engineering/refactoring",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/refactoring.md",
+      "title": "Refactoring Skill",
+      "description": "Help humans and AI coding assistants improve code structure without changing observable behavior.\n\nThis skill supports safe, incremental refactoring in production codebases, especially Java services where behavior, tests, and public contracts must be preserved.",
+      "when_to_use": "Use this skill when:\n\n- simplifying code before adding a feature\n- reducing duplication or coupling\n- extracting responsibilities from large classes\n- improving testability\n- preparing for a migration\n- reviewing assistant-generated cleanup",
+      "when_not_to_use": "Do not use this skill when:\n\n- behavior changes are required and should be designed explicitly\n- tests are absent and the risk is too high without characterization\n- public API changes need consumer coordination first\n- the requested work is only formatting\n- repository owners have asked to avoid unrelated cleanup"
+    },
+    {
+      "id": "software-engineering/solid-principles",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/solid-principles.md",
+      "title": "SOLID Principles Skill",
+      "description": "Help humans and AI coding assistants apply SOLID principles pragmatically when designing, reviewing, or refactoring object-oriented code.\n\nThis skill is especially useful in Java systems where classes, interfaces, dependency injection, and service boundaries can either clarify design or create unnecessary abstraction.",
+      "when_to_use": "Use this skill when:\n\n- designing or reviewing Java classes and interfaces\n- refactoring classes with too many responsibilities\n- evaluating whether an abstraction is useful\n- introducing dependency injection or polymorphism\n- reviewing code that is difficult to test or extend",
+      "when_not_to_use": "Do not use this skill when:\n\n- a simple procedural implementation is clearer and stable\n- SOLID language is being used to justify speculative abstraction\n- the project is not object-oriented and another design model applies\n- repository architecture standards define a more specific pattern"
+    },
+    {
+      "id": "software-engineering/testing-pyramid",
+      "category": "software-engineering",
+      "path": "skills/software-engineering/testing-pyramid.md",
+      "title": "Testing Pyramid Skill",
+      "description": "Help humans and AI coding assistants design, implement, and review a balanced automated test strategy.\n\nThis skill uses the testing pyramid as a practical model: many fast unit tests, fewer integration tests, and a small number of end-to-end tests for critical user flows.",
+      "when_to_use": "Use this skill when:\n\n- planning tests for a feature or refactor\n- reviewing whether a change has enough coverage\n- deciding which test level should cover a behavior\n- improving slow or flaky test suites\n- adding tests around Java services, APIs, repositories, or integrations\n- asking an AI assistant to generate tests",
+      "when_not_to_use": "Do not use this skill when:\n\n- a repository has a more specific testing strategy for the affected area\n- exploratory testing or manual QA is the primary task\n- the system is safety-critical and requires a stronger verification model\n- no behavior is defined well enough to test yet"
+    },
+    {
+      "id": "spec-kit/acceptance-criteria-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/acceptance-criteria-guidance.md",
+      "title": "Acceptance Criteria Guidance Skill",
+      "description": "Help humans and AI assistants define observable conditions that determine whether a requirement or user story is acceptably complete.",
+      "when_to_use": "Use this while refining stories and requirements, before implementation planning, and when reviewers need a shared acceptance boundary.",
+      "when_not_to_use": "Do not use acceptance criteria as detailed test scripts, implementation instructions, or a replacement for exploratory and quality-attribute testing."
+    },
+    {
+      "id": "spec-kit/definition-of-done",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/definition-of-done.md",
+      "title": "Definition of Done Skill",
+      "description": "Help humans and AI assistants define and apply a shared, evidence-based completion standard for implementation, review, release readiness, and follow-up work.",
+      "when_to_use": "Use this when establishing team or feature completion gates, reviewing a pull request, checking release readiness, or closing Spec Kit tasks.",
+      "when_not_to_use": "Do not use it to replace story-specific acceptance criteria, claim production rollout is complete when it is not, or impose a new team policy without agreement."
+    },
+    {
+      "id": "spec-kit/implementation-plan-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/implementation-plan-guidance.md",
+      "title": "Implementation Plan Guidance Skill",
+      "description": "Help humans and AI assistants translate an approved specification into a feasible architecture and implementation plan with explicit decisions, validation, sequencing, and review points.",
+      "when_to_use": "Use this after material requirements and acceptance criteria are understood and before creating executable tasks or changing production code.",
+      "when_not_to_use": "Do not plan around unresolved product decisions that change the architecture, treat a plan as approval to implement, or redesign unrelated systems."
+    },
+    {
+      "id": "spec-kit/requirements-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/requirements-guidance.md",
+      "title": "Requirements Guidance Skill",
+      "description": "Help humans and AI assistants produce clear, necessary, feasible, testable, and traceable functional and non-functional requirements, including useful user stories.",
+      "when_to_use": "Use this when extracting requirements from a feature idea, refining a specification, writing user stories, or reviewing requirements before planning.",
+      "when_not_to_use": "Do not use it to choose product policy without an owner, to encode implementation tasks as requirements, or when the underlying user problem is still unknown."
+    },
+    {
+      "id": "spec-kit/risk-assessment-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/risk-assessment-guidance.md",
+      "title": "Risk Assessment Guidance Skill",
+      "description": "Help humans and AI assistants identify, evaluate, mitigate, and monitor uncertainties that could prevent a specification or implementation from achieving its intended outcome.",
+      "when_to_use": "Use this during specification, architecture, planning, test design, rollout preparation, and any material change to scope or assumptions.",
+      "when_not_to_use": "Do not use it to make formal compliance acceptance decisions without authorized reviewers, manufacture precise probabilities without evidence, or replace specialist threat and safety analysis."
+    },
+    {
+      "id": "spec-kit/specification-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/specification-guidance.md",
+      "title": "Specification Guidance Skill",
+      "description": "Help humans and AI assistants turn a product idea into a reviewable, implementation-independent specification that aligns outcomes, users, scope, requirements, and success measures.",
+      "when_to_use": "Use this when starting or revising a feature specification, especially before architecture or implementation planning.",
+      "when_not_to_use": "Do not use it to invent product decisions, approve scope, or replace a short bug report whose behavior and fix are already unambiguous."
+    },
+    {
+      "id": "spec-kit/task-breakdown-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/task-breakdown-guidance.md",
+      "title": "Task Breakdown Guidance Skill",
+      "description": "Help humans and AI assistants convert an approved implementation plan into ordered, reviewable tasks that can be completed and verified with minimal ambiguity.",
+      "when_to_use": "Use this after architecture and validation strategy are sufficiently stable, when preparing an implementation backlog or Spec Kit `tasks.md`.",
+      "when_not_to_use": "Do not create tasks to conceal unresolved design decisions, infer team ownership or estimates without evidence, or authorize implementation through task generation alone."
+    },
+    {
+      "id": "spec-kit/testing-strategy-guidance",
+      "category": "spec-kit",
+      "path": "skills/spec-kit/testing-strategy-guidance.md",
+      "title": "Testing Strategy Guidance Skill",
+      "description": "Help humans and AI assistants design a risk-based test plan that demonstrates requirement coverage at appropriate test levels and supports safe delivery.",
+      "when_to_use": "Use this while refining acceptance criteria, creating an implementation plan, breaking down tasks, or reviewing readiness for release.",
+      "when_not_to_use": "Do not use it to demand exhaustive testing, prescribe test tools without repository context, or treat passing automated tests as proof of complete correctness."
+    },
+    {
+      "id": "spring-boot/configuration-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/configuration-guidelines.md",
+      "title": "Spring Boot Configuration Guidelines Skill",
+      "description": "Help humans and AI assistants create typed, validated, secure, and operationally predictable Spring Boot configuration.",
+      "when_to_use": "Use this skill for properties, profiles, secrets, feature flags, environment overrides, and configuration review.",
+      "when_not_to_use": "Do not use configuration to hide domain rules, create an ungoverned scripting system, or store runtime business data."
+    },
+    {
+      "id": "spring-boot/data-access-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/data-access-guidelines.md",
+      "title": "Spring Boot Data Access Guidelines Skill",
+      "description": "Help humans and AI assistants implement reliable, efficient Spring Boot persistence with clear ownership and transaction boundaries.",
+      "when_to_use": "Use this skill for repositories, JPA/JDBC mappings, migrations, transactions, queries, locking, and database integration.",
+      "when_not_to_use": "Do not adopt an ORM for every workload or infer data consistency and retention requirements without domain and operational input."
+    },
+    {
+      "id": "spring-boot/observability-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/observability-guidelines.md",
+      "title": "Spring Boot Observability Guidelines Skill",
+      "description": "Help humans and AI assistants instrument Spring Boot services with useful logs, metrics, traces, health information, dashboards, and alerts.",
+      "when_to_use": "Use this skill for new endpoints, jobs, dependencies, production diagnostics, Actuator configuration, and reliability reviews.",
+      "when_not_to_use": "Do not expose operational endpoints or collect sensitive/high-cardinality data without platform and security review."
+    },
+    {
+      "id": "spring-boot/rest-api-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/rest-api-guidelines.md",
+      "title": "Spring Boot REST API Guidelines Skill",
+      "description": "Help humans and AI assistants build stable, secure, consumer-oriented Spring Boot REST APIs.",
+      "when_to_use": "Use this skill for HTTP API design, controllers, validation, error handling, compatibility, and API review.",
+      "when_not_to_use": "Do not use REST by default for streaming, asynchronous integration, or internal calls better served by another established protocol."
+    },
+    {
+      "id": "spring-boot/security-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/security-guidelines.md",
+      "title": "Spring Boot Security Guidelines Skill",
+      "description": "Help humans and AI assistants configure layered authentication, authorization, and secure defaults in Spring Boot applications.",
+      "when_to_use": "Use this skill for SecurityFilterChain configuration, method security, identity integration, CORS/CSRF decisions, secrets, and security tests.",
+      "when_not_to_use": "Do not invent identity policy, cryptography, or compliance requirements; obtain the organization’s approved controls for high-risk systems."
+    },
+    {
+      "id": "spring-boot/testing-guidelines",
+      "category": "spring-boot",
+      "path": "skills/spring-boot/testing-guidelines.md",
+      "title": "Spring Boot Testing Guidelines Skill",
+      "description": "Help humans and AI assistants build fast, trustworthy Spring Boot test suites with the smallest appropriate application context.",
+      "when_to_use": "Use this skill when planning, writing, reviewing, or repairing tests for Spring Boot applications.",
+      "when_not_to_use": "Do not force Spring test infrastructure onto plain domain logic or replace required exploratory, performance, or security testing with unit tests."
+    }
+  ]
+}

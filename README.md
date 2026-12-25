@@ -208,11 +208,14 @@ python scripts/check_required_sections.py
 python scripts/validate_markdown.py
 ```
 
-Generate a fresh knowledge index:
+Generate the human-readable index and machine-readable skill registry:
 
 ```bash
 python scripts/generate_index.py
+python scripts/generate_skill_registry.py
 ```
+
+The [skill registry](skills/registry.json) contains stable skill IDs, categories, canonical source paths, titles, descriptions, and usage boundaries. It is generated from the Markdown skills and checked for drift in CI; do not edit it manually.
 
 ---
 

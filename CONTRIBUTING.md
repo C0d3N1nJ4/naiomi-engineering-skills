@@ -80,7 +80,11 @@ Before submitting a change, run:
 python scripts/check_required_sections.py
 python scripts/validate_markdown.py
 python scripts/generate_index.py --check
+python scripts/generate_skill_registry.py --check
+python -m unittest discover -s scripts/tests -v
 ```
+
+Regenerate the registry with `python scripts/generate_skill_registry.py` after changing skill metadata or adding, removing, or renaming a skill. Commit the generated registry along with its source changes.
 
 Run the MCP tests when changing indexed content, search behavior, loaders, tool contracts, or server packaging. See the [MCP development guide](mcp/README.md#development).
 

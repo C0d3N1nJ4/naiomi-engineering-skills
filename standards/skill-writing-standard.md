@@ -225,20 +225,18 @@ Skills must not ask assistants to:
 
 ## Metadata Guidance
 
-Plain Markdown is the default format.
+Plain Markdown remains the source of truth. The [machine-readable registry](../skills/registry.json) is generated from each skill's title and required metadata sections.
 
-If metadata is added later, it should be predictable and easy to parse. Useful future metadata may include:
+The registry uses schema version 1. Each entry contains:
 
-- skill id
-- version
-- owner
-- last reviewed date
-- supported assistant types
-- related standards
-- related checklists
-- MCP resource type
+- `id`: stable category/filename slug without the Markdown extension, for example `architecture/domain-driven-design`.
+- `category`: the skill's top-level folder.
+- `path`: repository-relative Markdown source path.
+- `title`: the level-one heading.
+- `description`: the Purpose section.
+- `when_to_use` and `when_not_to_use`: the original usage boundaries as Markdown text.
 
-Do not add metadata that cannot be maintained.
+Keep IDs stable; renaming or moving a skill changes its ID and requires a migration note for consumers. Metadata must remain meaningful and concise. Regenerate with `python scripts/generate_skill_registry.py` and commit the output; CI rejects stale registries. A schema version identifies the registry format, not a version of individual skills. Do not invent owners, review dates, or compatibility claims.
 
 ## Quality Bar
 
