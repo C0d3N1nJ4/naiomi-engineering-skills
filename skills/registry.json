@@ -425,6 +425,78 @@
       "when_not_to_use": "- All operations are within one database and no external event is required.\n- Atomic cross-resource coordination is explicitly required and supported."
     },
     {
+      "id": "engineering-leadership/ai-adoption-strategy",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/ai-adoption-strategy.md",
+      "title": "AI Adoption Strategy Skill",
+      "description": "Plan responsible AI adoption for engineering workflows with use-case selection, baseline measurement, controlled pilots, enablement, value evaluation and staged scaling.",
+      "when_to_use": "- Designing an organization-wide AI-assisted development or agentic AI adoption pilot.\n- Prioritizing AI use cases such as documentation alignment, test coverage analysis or developer assistance.\n- Assessing AI adoption outcomes, costs, risks and rollout readiness.",
+      "when_not_to_use": "- A narrow model integration task needs implementation guidance rather than organizational adoption strategy.\n- The organization has not authorized the proposed data or provider use."
+    },
+    {
+      "id": "engineering-leadership/ai-governance",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/ai-governance.md",
+      "title": "AI Governance Skill",
+      "description": "Establish lifecycle AI governance using system inventory, risk classification, accountability, evaluation evidence, change control, human oversight and incident response.",
+      "when_to_use": "- Designing AI governance controls for models, agents and AI-assisted workflows.\n- Establishing AI system inventory, risk assessments and approval evidence.\n- Reviewing model or agent changes for oversight, release and rollback readiness.",
+      "when_not_to_use": "- The request requires a binding legal determination; technical risk controls are not a legal compliance certificate.\n- A narrow prompt design task has no broader governance decision."
+    },
+    {
+      "id": "engineering-leadership/architecture-governance",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/architecture-governance.md",
+      "title": "Architecture Governance Skill",
+      "description": "Establish architecture governance through decision rights, architecture decision records (ADRs), risk-proportionate review, fitness checks and time-bound exceptions.",
+      "when_to_use": "- Creating an architecture review and decision ownership process.\n- Defining ADRs, architecture fitness checks and exceptions across teams.\n- Reviewing compliance with engineering guardrails without blocking routine delivery.",
+      "when_not_to_use": "- A local implementation decision is within established team guardrails and has no wider impact.\n- The task concerns statutory certification that requires authorized specialist assessment."
+    },
+    {
+      "id": "engineering-leadership/developer-experience",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/developer-experience.md",
+      "title": "Developer Experience Skill",
+      "description": "Improve developer experience (DevEx) by identifying workflow friction, supporting self-service golden paths, clear documentation, fast feedback and evidence-based platform improvements.",
+      "when_to_use": "- Assessing developer onboarding, local setup, CI feedback or documentation friction.\n- Designing internal developer platform self-service and golden paths.\n- Measuring developer experience through workflow evidence and feedback.",
+      "when_not_to_use": "- Introducing a platform simply because it is fashionable.\n- The task is exclusively runtime reliability without a developer workflow impact."
+    },
+    {
+      "id": "engineering-leadership/engineering-metrics-dora",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/engineering-metrics-dora.md",
+      "title": "Engineering Metrics and DORA Skill",
+      "description": "Define engineering metrics and DORA software delivery performance measures with service-level definitions, consistent event data, balanced interpretation and privacy-preserving improvement experiments.",
+      "when_to_use": "- Measuring DORA change lead time, deployment frequency, failed deployment recovery time, change fail rate or deployment rework rate.\n- Establishing a delivery baseline and identifying engineering bottlenecks.\n- Evaluating improvement initiatives without ranking individual developers.",
+      "when_not_to_use": "- The primary question is service reliability targets; use Site Reliability Engineering.\n- The request asks to infer individual productivity from commit counts or lines of code."
+    },
+    {
+      "id": "engineering-leadership/technical-debt-management",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/technical-debt-management.md",
+      "title": "Technical Debt Management Skill",
+      "description": "Identify, quantify and prioritize technical debt using recurring delivery friction, risk exposure, remediation cost, opportunity cost and evidence-based repayment decisions.",
+      "when_to_use": "- Building a technical debt register or prioritizing remediation.\n- Assessing accumulated maintenance burden and repeated workarounds.\n- Planning incremental refactoring or retirement with product stakeholders.",
+      "when_not_to_use": "- A critical security or correctness defect requires immediate remediation rather than discretionary backlog prioritization.\n- The task is a purely stylistic preference without demonstrated impact."
+    },
+    {
+      "id": "engineering-leadership/technical-leadership",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/technical-leadership.md",
+      "title": "Technical Leadership Skill",
+      "description": "Lead cross-team technical initiatives through influence, clear problem framing, decision facilitation, mentoring, coordination and accountable delivery without assuming line-management authority.",
+      "when_to_use": "- Leading a cross-team engineering initiative as a staff or principal engineer.\n- Facilitating design disagreement, stakeholder alignment or technical mentorship.\n- Coordinating dependencies and communicating delivery risk.",
+      "when_not_to_use": "- A formal people-management or employment decision belongs to authorized managers.\n- The task is a straightforward implementation within one engineer’s agreed scope."
+    },
+    {
+      "id": "engineering-leadership/technical-strategy",
+      "category": "engineering-leadership",
+      "path": "skills/engineering-leadership/technical-strategy.md",
+      "title": "Technical Strategy Skill",
+      "description": "Develop a technical strategy connecting business objectives, system constraints, capability gaps, prioritized bets and measurable outcomes to an achievable engineering roadmap.",
+      "when_to_use": "- Creating a technical strategy or modernization roadmap spanning teams.\n- Prioritizing architectural investments, capability gaps and sequencing.\n- Evaluating trade-offs among competing technical directions.",
+      "when_not_to_use": "- The user needs a narrow task breakdown for an already agreed approach.\n- Business objectives and decision authority remain materially undefined; first clarify them."
+    },
+    {
       "id": "frontend-engineering/frontend-architecture",
       "category": "frontend-engineering",
       "path": "skills/frontend-engineering/frontend-architecture.md",

@@ -59,6 +59,12 @@ The [data engineering benchmark](datasets/data-engineering-v1.json) covers eight
 python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/data-engineering-v1.json --json-output dist/evaluations/data-engineering.json --markdown-output dist/evaluations/data-engineering.md
 ```
 
+The [engineering leadership benchmark](datasets/engineering-leadership-v1.json) covers eight staff-level skills and two unrelated tasks. It is a targeted discovery benchmark, not an independent holdout.
+
+```bash
+python scripts/evaluate_skill_discovery.py --dataset evaluations/datasets/engineering-leadership-v1.json --json-output dist/evaluations/engineering-leadership.json --markdown-output dist/evaluations/engineering-leadership.md
+```
+
 Supply a different benchmark using `--dataset path/to/dataset.json`. Use `--json-output` and `--markdown-output` to choose output paths. The evaluator rejects unknown or duplicate labels, duplicate case IDs, out-of-pack labels and invalid thresholds.
 
 ## Metrics

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "dataset_id": "engineering-leadership-v1",
+  "k": 5,
+  "thresholds": {
+    "hit_rate_at_k": 0.95,
+    "recall_at_k": 0.85,
+    "mrr_at_k": 0.85,
+    "ndcg_at_k": 0.8,
+    "abstention_rate": 1
+  },
+  "cases": [
+    {
+      "id": "architecture-governance",
+      "task": "Design architecture governance decision rights ADR review fitness checks time-bound exceptions",
+      "expected_skill_ids": [
+        "engineering-leadership/architecture-governance"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "technical-strategy",
+      "task": "Draft technical strategy modernization roadmap capability gaps prioritized bets measurable outcomes",
+      "expected_skill_ids": [
+        "engineering-leadership/technical-strategy"
+      ],
+      "pack_id": "staff-engineer",
+      "context_path": "contexts/cross-team-engineering.md"
+    },
+    {
+      "id": "technical-debt-management",
+      "task": "Prioritize technical debt management debt register recurring delivery friction remediation cost",
+      "expected_skill_ids": [
+        "engineering-leadership/technical-debt-management"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "engineering-metrics-dora",
+      "task": "Measure DORA deployment frequency change lead time change fail rate deployment rework rate",
+      "expected_skill_ids": [
+        "engineering-leadership/engineering-metrics-dora"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "technical-leadership",
+      "task": "Lead cross-team technical initiative stakeholder alignment decision facilitation mentoring dependencies",
+      "expected_skill_ids": [
+        "engineering-leadership/technical-leadership"
+      ],
+      "pack_id": "staff-engineer",
+      "context_path": "contexts/cross-team-engineering.md"
+    },
+    {
+      "id": "developer-experience",
+      "task": "Improve developer experience DevEx onboarding friction self-service golden paths fast feedback",
+      "expected_skill_ids": [
+        "engineering-leadership/developer-experience"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "ai-adoption-strategy",
+      "task": "Design AI adoption strategy bounded pilot baseline value evaluation training scale criteria",
+      "expected_skill_ids": [
+        "engineering-leadership/ai-adoption-strategy"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "ai-governance",
+      "task": "Establish AI governance system inventory risk classification human oversight evaluation change control",
+      "expected_skill_ids": [
+        "engineering-leadership/ai-governance"
+      ],
+      "pack_id": "staff-engineer"
+    },
+    {
+      "id": "conchology",
+      "task": "Seashell mollusc taxonomy nacre",
+      "expected_skill_ids": []
+    },
+    {
+      "id": "musicology",
+      "task": "Baroque harpsichord fugue counterpoint",
+      "expected_skill_ids": []
+    }
+  ]
+}
