@@ -113,7 +113,7 @@ class AgentSkillsTests(unittest.TestCase):
         packs = load_skill_packs(root)
         self.assertEqual({
             "software-architect", "backend-engineer", "ai-engineer",
-            "quality-engineer", "platform-engineer", "security-engineer", "frontend-engineer",
+            "quality-engineer", "platform-engineer", "security-engineer", "frontend-engineer", "data-engineer",
         }, set(packs))
         for pack in packs.values():
             with self.subTest(pack=pack.id):

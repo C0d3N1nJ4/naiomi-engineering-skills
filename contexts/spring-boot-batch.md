@@ -59,6 +59,8 @@ Run jobs as isolated, observable workloads with resource limits and a clear conc
 - [Spring Boot Observability Guidelines](../skills/spring-boot/observability-guidelines.md)
 - [Error Handling](../skills/software-engineering/error-handling.md)
 - [Performance Basics](../skills/software-engineering/performance-basics.md)
+- [Data Pipelines](../skills/data-engineering/data-pipelines.md)
+- [Data Quality](../skills/data-engineering/data-quality.md)
 
 ## AI Assistant Prompts
 

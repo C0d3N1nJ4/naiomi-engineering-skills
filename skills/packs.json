@@ -176,6 +176,29 @@
         "software-engineering/performance-basics",
         "spec-kit/acceptance-criteria-guidance"
       ]
+    },
+    {
+      "id": "data-engineer",
+      "title": "Data Engineer",
+      "description": "Design reliable storage, batch and streaming pipelines, data models, data quality, schema evolution, reconciliation and secure data operations.",
+      "skill_ids": [
+        "data-engineering/postgresql",
+        "data-engineering/sql-optimization",
+        "data-engineering/database-migrations",
+        "data-engineering/redis",
+        "data-engineering/apache-kafka",
+        "data-engineering/data-modelling",
+        "data-engineering/data-pipelines",
+        "data-engineering/data-quality",
+        "programming-languages/python",
+        "distributed-systems/transactional-outbox",
+        "distributed-systems/caching",
+        "testing/testcontainers",
+        "testing/contract-testing",
+        "security/pii-gdpr",
+        "security/secrets-management",
+        "software-engineering/observability"
+      ]
     }
   ]
 }
