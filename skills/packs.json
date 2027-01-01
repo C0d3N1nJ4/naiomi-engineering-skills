@@ -199,6 +199,31 @@
         "security/secrets-management",
         "software-engineering/observability"
       ]
+    },
+    {
+      "id": "staff-engineer",
+      "title": "Staff Engineer",
+      "description": "Lead cross-team technical initiatives through evidence-based strategy, architecture governance, technical debt management, developer experience, delivery outcomes and responsible AI adoption.",
+      "skill_ids": [
+        "engineering-leadership/architecture-governance",
+        "engineering-leadership/technical-strategy",
+        "engineering-leadership/technical-debt-management",
+        "engineering-leadership/engineering-metrics-dora",
+        "engineering-leadership/technical-leadership",
+        "engineering-leadership/developer-experience",
+        "engineering-leadership/ai-adoption-strategy",
+        "engineering-leadership/ai-governance",
+        "architecture/domain-driven-design",
+        "architecture/hexagonal-architecture",
+        "architecture/event-driven-architecture",
+        "spec-kit/requirements-guidance",
+        "spec-kit/risk-assessment-guidance",
+        "spec-kit/implementation-plan-guidance",
+        "spec-kit/definition-of-done",
+        "security/threat-modeling",
+        "platform-engineering/site-reliability-engineering",
+        "ai-engineering/evaluation"
+      ]
     }
   ]
 }

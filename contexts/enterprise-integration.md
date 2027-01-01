@@ -82,6 +82,8 @@ Version contracts and mappings, deploy backward-compatible consumers before prod
 - [Distributed Transactions](../skills/distributed-systems/distributed-transactions.md)
 - [Data Modelling](../skills/data-engineering/data-modelling.md)
 - [Data Quality](../skills/data-engineering/data-quality.md)
+- [Architecture Governance](../skills/engineering-leadership/architecture-governance.md)
+- [Technical Strategy](../skills/engineering-leadership/technical-strategy.md)
 
 ## AI Assistant Prompts
 

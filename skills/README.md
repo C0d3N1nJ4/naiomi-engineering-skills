@@ -22,6 +22,7 @@ With the [MCP server](../mcp/README.md), call `recommend_skills` for task-based 
 | [Architecture](architecture/) | System structure, boundaries, events, domains, and service decomposition |
 | [Data Engineering](data-engineering/) | Databases, SQL, migrations, Redis, Kafka, data modelling, pipelines, and quality |
 | [Distributed Systems](distributed-systems/) | Event publication, compensation, transaction coordination, and caching |
+| [Engineering Leadership](engineering-leadership/) | Technical strategy, governance, debt, delivery metrics, leadership, DevEx, and responsible AI adoption |
 | [Frontend Engineering](frontend-engineering/) | SvelteKit, React, web accessibility, and frontend architecture |
 | [Java](java/) | Modern Java language and Gradle practices |
 | [Platform Engineering](platform-engineering/) | Containers, Kubernetes, infrastructure as code, CI/CD, GitOps, cloud, telemetry, and reliability |

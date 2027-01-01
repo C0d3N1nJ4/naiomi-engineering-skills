@@ -20,6 +20,7 @@ Contexts are assistant-loadable project profiles. They combine architecture, lay
 | [RAG System](rag-system.md) | Evidence-grounded retrieval and generation |
 | [Java Library](java-library.md) | Reusable Java APIs and published artifacts |
 | [Kubernetes Microservice](kubernetes-microservice.md) | Independently deployed Kubernetes services |
+| [Cross-Team Engineering](cross-team-engineering.md) | Staff-level initiatives, strategy, architecture governance, delivery improvement and responsible AI adoption |
 | [Data Platform](data-platform.md) | Governed batch and streaming pipelines, storage, analytical models and data quality |
 | [Enterprise Integration](enterprise-integration.md) | APIs, messaging, files, and system integration |
 

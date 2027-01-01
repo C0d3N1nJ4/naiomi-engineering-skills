@@ -74,6 +74,8 @@ Deploy runtime and control-plane components independently, with immutable artifa
 - [Prompt Injection](../skills/security/prompt-injection.md)
 - [OpenTelemetry](../skills/platform-engineering/opentelemetry.md)
 - [Site Reliability Engineering](../skills/platform-engineering/site-reliability-engineering.md)
+- [AI Governance](../skills/engineering-leadership/ai-governance.md)
+- [AI Adoption Strategy](../skills/engineering-leadership/ai-adoption-strategy.md)
 
 ## AI Assistant Prompts
 

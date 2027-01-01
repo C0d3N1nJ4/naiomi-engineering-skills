@@ -35,6 +35,7 @@ Delivered baseline:
 - add platform engineering skills for containers, Kubernetes, Terraform, CI/CD, GitOps, Google Cloud, OpenTelemetry and SRE
 - add Kotlin, Python, TypeScript, JavaScript and frontend engineering guidance including SvelteKit, React and accessibility
 - add data engineering guidance including PostgreSQL, SQL optimization, migrations, Redis, Kafka, modelling, pipelines and data quality
+- add engineering leadership guidance for staff-level strategy, governance, debt, delivery metrics, developer experience and responsible AI adoption
 
 Next candidates:
 
@@ -118,7 +119,7 @@ Delivered:
 - document folder-placement rules and validate required skill placement
 - generate repository catalog and machine-readable skill registry
 - export native Agent Skills packages and verify them in CI
-- define curated role-based skill packs, including frontend and data engineering, and support selective export
+- define curated role-based skill packs, including frontend, data and staff engineering, and support selective export
 
 Next candidates:
 
